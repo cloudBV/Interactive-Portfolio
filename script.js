@@ -115,3 +115,37 @@ $("#lang").onclick = () => {
 };
 
 render();
+
+// top showcase: builds itself from the two lists above, so new work appears automatically
+const all = [];
+for (let i = 0; i < Math.max(carousels.length, videos.length); i++) {
+  if (carousels[i]) all.push([carousels[i], false]);
+  if (videos[i]) all.push([videos[i], true]);
+}
+const cards = all.map(([p, isVideo]) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  const src = isVideo ? `assets/posters/${p.id}.jpg` : `assets/slides/${p.id}/1.jpg`;
+  b.innerHTML = `<img src="${src}" alt="${p.title}">`;
+  b.onclick = () => open(p, isVideo);
+  $("#fan").append(b);
+  return b;
+});
+let front = 1;
+function turn(step) {
+  const n = cards.length;
+  front = (front + step + n) % n;
+  cards.forEach((c, i) => {
+    const d = (i - front + n) % n;
+    c.className = d === 0 ? "mid" : d === 1 ? "next" : d === n - 1 ? "prev" : "away";
+  });
+}
+$("#fprev").onclick = () => turn(-1);
+$("#fnext").onclick = () => turn(1);
+let fanX = 0;
+$("#fan").ontouchstart = e => fanX = e.touches[0].clientX;
+$("#fan").ontouchend = e => {
+  const d = e.changedTouches[0].clientX - fanX;
+  if (Math.abs(d) > 40) turn(d < 0 ? 1 : -1);
+};
+turn(0);
