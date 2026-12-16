@@ -1,17 +1,143 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Interactive Site</title>
-  <link rel="stylesheet" href="style.css">
+  <title>cloudBV | Interactive Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header class="navbar">
+    <a href="#hero" class="logo">cloud<span>BV</span></a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#playground">Playground</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+  </header>
+
   <main>
-    <h1>Welcome!</h1>
-    <p id="message">Click the button to see a change.</p>
-    <button id="action-button">Click Me!</button>
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <p class="eyebrow">Hello, I'm</p>
+      <h1>CloudBV</h1>
+      <h2 class="typing-wrap">
+        I build <span id="typing-text"></span><span class="cursor">|</span>
+      </h2>
+      <p class="hero-sub">
+        An interactive portfolio showcasing web experiments, front-end projects,
+        and client-side JavaScript tools. Everything runs right in your browser.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn primary">Explore Projects</a>
+        <a href="#contact" class="btn ghost">Get in Touch</a>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <input type="search" id="project-search" placeholder="Search projects..." aria-label="Search projects">
+      </div>
+
+      <div class="filters" id="project-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="js">JavaScript</button>
+        <button class="filter-btn" data-filter="ui">UI / UX</button>
+      </div>
+
+      <div class="project-grid" id="project-grid">
+        <article class="project-card" data-category="web ui" data-title="Interactive Portfolio">
+          <span class="tag">Web · UI</span>
+          <h3>Interactive Portfolio</h3>
+          <p>This very site: theme switching, live filtering, and scroll animations built with vanilla JS.</p>
+        </article>
+
+        <article class="project-card" data-category="js" data-title="Task Tracker">
+          <span class="tag">JavaScript</span>
+          <h3>Task Tracker</h3>
+          <p>Client-side todo app with localStorage persistence and filterable states.</p>
+        </article>
+
+        <article class="project-card" data-category="js web" data-title="Weather Dashboard">
+          <span class="tag">Web · JS</span>
+          <h3>Weather Dashboard</h3>
+          <p>Fetches live data from a public API and renders responsive forecast cards.</p>
+        </article>
+
+        <article class="project-card" data-category="ui" data-title="CSS Component Lab">
+          <span class="tag">UI / UX</span>
+          <h3>CSS Component Lab</h3>
+          <p>A collection of accessible buttons, cards, modals, and form patterns.</p>
+        </article>
+      </div>
+      <p id="no-results" class="hidden">No projects match your search.</p>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <h2>Skills</h2>
+      <div class="skills-list">
+        <div class="skill">
+          <div class="skill-label"><span>HTML & CSS</span><span>90%</span></div>
+          <div class="bar"><div class="fill" data-width="90%"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-label"><span>JavaScript</span><span>80%</span></div>
+          <div class="bar"><div class="fill" data-width="80%"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-label"><span>Git & GitHub</span><span>85%</span></div>
+          <div class="bar"><div class="fill" data-width="85%"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-label"><span>UI / UX Design</span><span>75%</span></div>
+          <div class="bar"><div class="fill" data-width="75%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYGROUND -->
+    <section id="playground" class="section">
+      <h2>Playground</h2>
+      <div class="playground-card">
+        <p id="quote-display">Click the button for a random dev quote.</p>
+        <button id="quote-btn" class="btn primary">Generate Quote</button>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" required placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" required placeholder="Say hello..."></textarea>
+        </div>
+        <button type="submit" class="btn primary">Send Message</button>
+        <p id="form-status" class="form-status" aria-live="polite"></p>
+      </form>
+    </section>
   </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> CloudBV · Built with HTML, CSS & JS on GitHub Pages</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script src="script.js"></script>
 </body>
 </html>
