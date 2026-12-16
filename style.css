@@ -50,3 +50,23 @@ dialog::backdrop{background:#0a0920e6}
 .thumb.playing video{opacity:1}
 .play::after{content:"▶";position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center;padding-left:4px;z-index:1}
 .play.playing::after{display:none}
+
+/* signature: each project sits in a frame themed to its topic or brand */
+h1,h2{font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:0}
+.brand{font:700 1.6rem Oswald,sans-serif;border:3px solid;border-radius:8px;padding:0 10px}
+.cars{gap:40px 28px}
+.frame{display:block;position:relative;font-style:normal;padding:12px;border-radius:18px;margin-top:14px;background:var(--f);transition:translate .2s}
+.tag{position:absolute;top:-13px;left:16px;z-index:2;font:700 .75rem/1 Oswald,sans-serif;font-style:normal;text-transform:uppercase;padding:7px 12px;border-radius:6px;background:var(--t);color:var(--tc,#17163b)}
+.work:hover .frame{translate:0 -6px}
+.work:hover .thumb{translate:none}
+.work span{margin-top:2px}
+.f-childcare{--f:#dcefe4;--t:#f58b84}
+.f-five-years,.f-six-months{--f:#ff6b57;--t:#ffc531}
+.f-five-years .frame,.f-six-months .frame{box-shadow:8px 8px 0 #ffc531,16px 16px 0 #22304f;margin-right:16px;margin-bottom:16px}
+.f-interview{--f:#d9c49a;--t:#fff}
+.f-interview .tag{color:#b4231f;border:2px solid #b4231f;rotate:-5deg}
+.bkband{background:radial-gradient(circle at 50% 100%,#4a1c05,#050302 65%);padding:28px 20px;border-radius:22px;border:2px solid #d98a1f;color:#fff}
+.f-bk{--f:linear-gradient(135deg,#ffd23f,#e8620c 45%,#7a3305 70%,#ffc531);--t:#050302;--tc:#ffc531}
+.f-bk .frame{padding:4px;border-radius:14px}
+.f-bk .tag{border:1px solid #d98a1f;border-radius:99px}
+.f-bk .thumb,.f-bk .thumb img,.f-bk video{border-radius:10px}
