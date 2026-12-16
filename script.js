@@ -34,9 +34,28 @@ function card(p, isVideo) {
   const src = isVideo ? `assets/posters/${p.id}.jpg` : `assets/slides/${p.id}/1.jpg`;
   const note = lang === "en" ? p.en : p.idn;
   const meta = isVideo ? note : `${note} (${p.slides} slides)`;
-  b.innerHTML = `<img src="${src}" alt="" loading="lazy"><b>${p.title}</b><span>${meta}</span>`;
+  b.innerHTML = `<i class="thumb"><img src="${src}" alt="" loading="lazy"></i><b>${p.title}</b><span>${meta}</span>`;
+  if (isVideo) addPreview(b, p);
   b.onclick = () => open(p, isVideo);
   return b;
+}
+
+// hover preview (mouse only), like a YouTube thumbnail
+function addPreview(b, p) {
+  const box = b.querySelector(".thumb");
+  box.classList.add("play");
+  let v;
+  b.onpointerenter = e => {
+    if (e.pointerType !== "mouse") return;
+    v = document.createElement("video");
+    Object.assign(v, {src:`assets/videos/${p.id}.mp4#t=1`, muted:true, loop:true, playsInline:true});
+    v.onplaying = () => box.classList.add("playing");
+    box.append(v);
+    v.play().catch(() => {});
+  };
+  const stop = () => { v?.remove(); box.classList.remove("playing"); };
+  b.onpointerleave = stop;
+  b.addEventListener("click", stop);
 }
 
 function render() {
