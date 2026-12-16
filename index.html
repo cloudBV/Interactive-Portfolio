@@ -1,385 +1,254 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alex Rivera — Interactive Developer & Product Engineer</title>
+  <title>Yosef Setiawan — Interactive Visual Portfolio</title>
+  <meta name="description" content="Yosef Setiawan: 21 shipped software products, SQL & data dashboards, classroom tools, and short-form video.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div id="spotlight" aria-hidden="true"></div>
+  <canvas id="bg-net" aria-hidden="true"></canvas>
 
-  <!-- NAVBAR -->
-  <header class="navbar">
-    <div class="nav-inner">
-      <a href="#hero" class="brand">
-        <span class="brand-mark">AR</span>
-        <span class="brand-text">Alex Rivera</span>
-      </a>
-
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#work" class="nav-link active">Work</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#skills" class="nav-link">Toolkit</a>
-        <a href="#playground" class="nav-link">Playground</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
-
-      <div class="nav-actions">
-        <button id="cmd-open" class="nav-btn" title="Command Palette (Ctrl+K)">⌘K</button>
-        <button id="sound-toggle" class="nav-btn" title="Toggle UI sound">🔇</button>
-        <button id="theme-toggle" class="nav-btn" title="Toggle light/dark">☀️</button>
-      </div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="pulse"></span>
+      <strong>Yosef Setiawan</strong>
+      <span class="sub">Industrial Eng · Dev · Data · Video</span>
+    </div>
+    <div class="top-links">
+      <a href="https://github.com/cloudBV" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://cloudbv.itch.io" target="_blank" rel="noopener">itch.io (21 apps/games)</a>
+      <a href="https://linkedin.com/in/yosef-setiawan-285422171" target="_blank" rel="noopener">LinkedIn</a>
+      <button id="copy-email" class="pill-btn" data-mail="yosefsetiawan2001@gmail.com">Copy Email</button>
     </div>
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section id="hero" class="hero container">
-      <div class="hero-left">
-        <div class="availability">
-          <span class="pulse-dot"></span>
-          Available for select projects · Remote / Worldwide
+  <main class="wrap">
+    <!-- HERO: Immediate visual + headline metrics -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="tag-row">
+          <span class="badge">Available immediately</span>
+          <span class="badge">Remote / Indonesia</span>
+          <span class="badge">Google Play + itch.io</span>
         </div>
-
-        <h1 class="hero-title">
-          Hi, I’m <span id="hero-name" contenteditable="true" spellcheck="false" title="Click to edit name">Alex Rivera</span>.
-          <br>
-          I build <span id="typing-text"></span><span class="cursor">|</span>
-        </h1>
-
-        <p class="hero-lead">
-          Product-minded front-end developer focused on clean interfaces, accessible interactions,
-          and browser-native applications. I turn complex ideas into fast, tangible web experiences.
+        <h1>I build software, analyze data, teach code &amp; edit video.</h1>
+        <p class="lede">
+          21 released products, 36.5K cleaned Lichess games in PostgreSQL, 96K Olist e-commerce orders,
+          live classroom tools, and TikTok videos reaching <strong>17K–31K views</strong>.
         </p>
-
-        <div class="hero-cta">
-          <a href="#work" class="btn primary">View Selected Work</a>
-          <a href="#contact" class="btn ghost">Contact Me</a>
-          <button id="copy-email" class="btn subtle" data-email="alex@example.com">Copy Email</button>
-        </div>
-
-        <div class="hero-meta">
-          <span>📍 Based in Jakarta / Remote</span>
-          <span>🕒 Local time: <strong id="clock">00:00:00</strong></span>
-          <span>⚡ 0 server dependencies</span>
+        <div class="metric-strip">
+          <div><b>21</b><span>Released apps &amp; games</span></div>
+          <div><b>17K–31K</b><span>Top TikTok views</span></div>
+          <div><b>36.5K</b><span>SQL analyzed chess games</span></div>
+          <div><b>C2</b><span>EF SET English (76/100)</span></div>
         </div>
       </div>
 
-      <aside class="hero-right">
-        <div class="profile-card tilt-card">
-          <div class="profile-head">
-            <div class="avatar">AR</div>
-            <div>
-              <h2>Alex Rivera</h2>
-              <p class="muted">Front-End & Interactive Developer</p>
-            </div>
-            <span class="status-pill">Open to work</span>
-          </div>
-
-          <div class="profile-stats">
-            <div>
-              <strong>4+</strong>
-              <span>Years building web</span>
-            </div>
-            <div>
-              <strong id="stat-projects">12</strong>
-              <span>Projects shipped</span>
-            </div>
-            <div>
-              <strong id="stat-interactions">0</strong>
-              <span>Page interactions</span>
-            </div>
-          </div>
-
-          <div class="profile-focus">
-            <p class="muted">Current focus</p>
-            <div class="chip-row">
-              <span class="chip">Design Systems</span>
-              <span class="chip">Canvas & Web APIs</span>
-              <span class="chip">Zero-backend Tools</span>
-            </div>
-          </div>
-
-          <div class="profile-footer">
-            <a href="#work" class="mini-link">Jump to Work →</a>
-            <a href="#playground" class="mini-link">Open Playground →</a>
-          </div>
+      <!-- Live visual hero toy: Weighted Classroom Wheel (from Python Tkinter tool) -->
+      <div class="hero-visual glass">
+        <div class="visual-head">
+          <span class="mono">LIVE PROOF 01 · CLASSROOM TOOL</span>
+          <span class="mono" id="wheel-out">Inverse-score wheel</span>
         </div>
-      </aside>
-    </section>
-
-    <!-- SELECTED WORK -->
-    <section id="work" class="section container">
-      <div class="section-head">
-        <div>
-          <span class="section-kicker">Portfolio</span>
-          <h2>Selected Work</h2>
-          <p class="muted">Filter by discipline, search by keyword, or click a skill tag to cross-filter projects.</p>
-        </div>
-        <div class="work-controls">
-          <input type="search" id="project-search" placeholder="Search projects..." aria-label="Search projects">
-          <button id="view-toggle" class="btn subtle" title="Toggle layout">List View</button>
-        </div>
-      </div>
-
-      <div class="filter-bar">
-        <div class="filters" id="project-filters">
-          <button class="filter-btn active" data-filter="all">All Work</button>
-          <button class="filter-btn" data-filter="webapp">Web Apps</button>
-          <button class="filter-btn" data-filter="interactive">Interactive</button>
-          <button class="filter-btn" data-filter="tooling">Tooling & UI</button>
-        </div>
-        <div id="active-skill-banner" class="skill-banner hidden">
-          Filtering by skill: <strong id="active-skill-name"></strong>
-          <button id="clear-skill-filter" class="link-btn">Clear</button>
-        </div>
-      </div>
-
-      <div class="project-grid" id="project-grid"></div>
-      <p id="no-results" class="no-results hidden">No projects match your current filter.</p>
-    </section>
-
-    <!-- ABOUT & EXPERIENCE -->
-    <section id="about" class="section container">
-      <div class="section-head">
-        <div>
-          <span class="section-kicker">Background</span>
-          <h2>About & Experience</h2>
-          <p class="muted">A quick overview of how I work and the roles/milestones along the way.</p>
-        </div>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-bio card">
-          <h3>How I approach building</h3>
-          <p>
-            I care about clarity, performance, and details that make an interface feel alive without
-            getting in the way. Most of my work sits at the intersection of product thinking and
-            front-end engineering: turning requirements into reusable components, smooth interactions,
-            and accessible layouts.
-          </p>
-          <p>
-            When I’m not shipping product UI, I experiment with browser-native media—Canvas 2D,
-            Web Audio, and physics simulations—to keep my toolkit sharp.
-          </p>
-          <div class="about-highlights">
-            <div>
-              <strong>Design-to-code</strong>
-              <span>Pixel-accurate responsive UI with semantic HTML & modern CSS.</span>
-            </div>
-            <div>
-              <strong>Interaction polish</strong>
-              <span>State management, keyboard support, and zero-jank animations.</span>
-            </div>
-            <div>
-              <strong>Static-first deployment</strong>
-              <span>Fast, cache-friendly sites hosted cleanly on GitHub Pages.</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="experience-panel card">
-          <div class="exp-head">
-            <h3>Experience Timeline</h3>
-            <div class="exp-tabs" id="exp-tabs"></div>
-          </div>
-          <div id="exp-display" class="exp-display"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS / TOOLKIT -->
-    <section id="skills" class="section container">
-      <div class="section-head">
-        <div>
-          <span class="section-kicker">Capabilities</span>
-          <h2>Toolkit & Skills</h2>
-          <p class="muted">Click any skill to highlight related projects above, or switch to the radar view.</p>
-        </div>
-        <div class="view-switch">
-          <button id="skill-view-bars" class="btn subtle active">Skill Bars</button>
-          <button id="skill-view-radar" class="btn subtle">Radar View</button>
-        </div>
-      </div>
-
-      <div id="skills-bars" class="skills-grid"></div>
-
-      <div id="skills-radar-wrap" class="radar-wrap hidden">
-        <canvas id="radar-canvas" width="380" height="380"></canvas>
-        <div class="radar-legend">
-          <p class="muted">Click any node label to highlight matching work in the Selected Work section.</p>
-          <ul id="radar-list"></ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- PLAYGROUND -->
-    <section id="playground" class="section container">
-      <div class="section-head">
-        <div>
-          <span class="section-kicker">Side Experiments</span>
-          <h2>Interactive Playground</h2>
-          <p class="muted">Self-contained browser experiments. Kept separate from case studies—play around if you’re curious.</p>
-        </div>
-      </div>
-
-      <div class="playground-card card">
-        <div class="lab-tabs" role="tablist">
-          <button class="lab-tab active" data-tab="canvas">🎨 Glow Canvas</button>
-          <button class="lab-tab" data-tab="audio">🎹 Web Audio Synth</button>
-          <button class="lab-tab" data-tab="physics">🪐 Physics Pit</button>
-          <button class="lab-tab" data-tab="game">🎯 Target Rush</button>
-          <button class="lab-tab" data-tab="theme">🎛️ Theme Tuner</button>
-        </div>
-
-        <!-- CANVAS -->
-        <div class="lab-panel active" id="tab-canvas">
-          <div class="lab-toolbar">
-            <label>Brush <input type="range" id="brush-size" min="2" max="36" value="10"></label>
-            <label>Hue <input type="range" id="brush-hue" min="0" max="360" value="200"></label>
-            <label class="check"><input type="checkbox" id="symmetry-mode" checked> Mirror</label>
-            <button id="canvas-clear" class="btn subtle">Clear</button>
-            <button id="canvas-export" class="btn primary">Download PNG</button>
-          </div>
-          <canvas id="paint-canvas" class="lab-canvas"></canvas>
-        </div>
-
-        <!-- AUDIO -->
-        <div class="lab-panel" id="tab-audio">
-          <div class="lab-toolbar">
-            <button id="audio-init" class="btn primary">Enable Audio</button>
-            <button id="audio-loop" class="btn subtle">Toggle Arpeggio</button>
-            <span id="audio-status" class="muted">Click Enable Audio to start</span>
-          </div>
-          <div class="pad-grid" id="pad-grid">
-            <button class="pad" data-note="261.63">C4</button>
-            <button class="pad" data-note="293.66">D4</button>
-            <button class="pad" data-note="329.63">E4</button>
-            <button class="pad" data-note="349.23">F4</button>
-            <button class="pad" data-note="392.00">G4</button>
-            <button class="pad" data-note="440.00">A4</button>
-            <button class="pad" data-note="493.88">B4</button>
-            <button class="pad" data-note="523.25">C5</button>
-          </div>
-          <canvas id="viz-canvas" class="lab-canvas short"></canvas>
-        </div>
-
-        <!-- PHYSICS -->
-        <div class="lab-panel" id="tab-physics">
-          <div class="lab-toolbar">
-            <button id="physics-spawn" class="btn primary">Spawn 10 Balls</button>
-            <label>Gravity <input type="range" id="gravity-slider" min="0" max="20" value="8"></label>
-            <label class="check"><input type="checkbox" id="physics-repel" checked> Mouse Repel</label>
-            <button id="physics-clear" class="btn subtle">Clear</button>
-          </div>
-          <canvas id="physics-canvas" class="lab-canvas"></canvas>
-        </div>
-
-        <!-- GAME -->
-        <div class="lab-panel" id="tab-game">
-          <div class="lab-toolbar">
-            <button id="game-start" class="btn primary">Start 20s Rush</button>
-            <span>Score: <strong id="game-score">0</strong></span>
-            <span>Time: <strong id="game-time">20</strong>s</span>
-            <span>Best: <strong id="game-best">0</strong></span>
-          </div>
-          <div id="game-area" class="game-area">
-            <span class="muted">Press Start and click targets fast!</span>
-          </div>
-        </div>
-
-        <!-- THEME -->
-        <div class="lab-panel" id="tab-theme">
-          <div class="theme-studio">
-            <label>Accent Hue <input type="range" id="var-hue" min="0" max="360" value="220"></label>
-            <label>Accent Saturation <input type="range" id="var-sat" min="20" max="100" value="85"></label>
-            <label>Card Radius <input type="range" id="var-radius" min="0" max="28" value="14"></label>
-            <label>Glow Strength <input type="range" id="var-glow" min="0" max="28" value="12"></label>
-            <button id="theme-reset" class="btn subtle">Reset Theme</button>
+        <div class="wheel-stage">
+          <canvas id="wheel-canvas" width="260" height="260"></canvas>
+          <div class="wheel-side">
+            <p class="micro">Built as <b>Wheel Spinner with Score System</b> in Python Tkinter. Quiet students (lower score) get bigger slices. Click once to spin + increment score.</p>
+            <div id="student-rows" class="student-rows"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="section container">
-      <div class="section-head">
-        <div>
-          <span class="section-kicker">Get in touch</span>
-          <h2>Contact</h2>
-          <p class="muted">Send a message below (validated in-browser and saved locally) or reach out directly.</p>
+    <!-- VISUAL BENTO: All work visible immediately, no tabs required -->
+    <section class="bento">
+      <!-- 1. ChessAutoplay Seek-by-Replay -->
+      <article class="card glass span-2">
+        <div class="visual-head">
+          <span class="mono">GOOGLE PLAY · GODOT 4 / GDSCRIPT</span>
+          <span class="badge">Live Seek-by-Replay</span>
         </div>
+        <h2>ChessAutoplay — Learn By Opening</h2>
+        <p class="micro">Android app on Google Play. 2D piece dictionary board + PGN parser. Click any move to reset board state and replay up to that index.</p>
+        <div class="chess-wrap">
+          <div id="chess-board" class="chess-board"></div>
+          <div class="chess-info">
+            <div id="chess-moves" class="move-chips"></div>
+            <p id="chess-caption" class="micro"></p>
+            <a class="pill-btn" href="https://github.com/cloudBV" target="_blank" rel="noopener">Related PGN / SQL Work</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Lichess SQL Draw Rate Visual -->
+      <article class="card glass">
+        <div class="visual-head">
+          <span class="mono">POSTGRESQL 16 · 36,518 GAMES</span>
+          <span class="badge">Interactive Chart</span>
+        </div>
+        <h2>Lichess SQL Analysis</h2>
+        <p class="micro">Draw rate rises with Elo. Fixed a NULL-dropping filter bug (<code>NOT (... OR elo &gt; 3000)</code>). Hover/click bars.</p>
+        <div id="elo-bars" class="bars"></div>
+        <p id="elo-note" class="micro accent-text">Click any Elo bracket to inspect.</p>
+        <div class="card-links">
+          <a href="https://github.com/cloudBV/sql-chess-analysis" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://cloudbv.github.io/sql-chess-analysis" target="_blank" rel="noopener">Live Dashboard</a>
+        </div>
+      </article>
+
+      <!-- 3. Olist SQL Lateness vs Reviews -->
+      <article class="card glass">
+        <div class="visual-head">
+          <span class="mono">OLIST E-COMMERCE · 96K ORDERS</span>
+          <span class="badge">R$15.37M Revenue</span>
+        </div>
+        <h2>Delivery Lateness vs Review Score</h2>
+        <p class="micro">8+ days late drops average rating by <b>2.56 stars</b>.</p>
+        <div class="compare-bars">
+          <div class="cbox">
+            <span>On-time</span>
+            <div class="cbar-track"><div class="cbar-fill good" style="width:86%"></div></div>
+            <strong>4.29 ★</strong>
+          </div>
+          <div class="cbox">
+            <span>8+ days late</span>
+            <div class="cbar-track"><div class="cbar-fill bad" style="width:35%"></div></div>
+            <strong>1.73 ★</strong>
+          </div>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/cloudBV/sql-sales-analysis" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://cloudbv.github.io/sql-sales-analysis" target="_blank" rel="noopener">Live Dashboard</a>
+        </div>
+      </article>
+
+      <!-- 4. One To Six Unity Game Jam -->
+      <article class="card glass">
+        <div class="visual-head">
+          <span class="mono">UNITY C# · 5-PERSON JAM 2026</span>
+          <span class="badge">Playable Demo</span>
+        </div>
+        <h2>One To Six</h2>
+        <p class="micro">I wrote most of the game code (Code &amp; Engine). Turn-based duel + Higher/Lower card minigame.</p>
+        <div class="hl-widget">
+          <div class="card-num" id="hl-cur">7</div>
+          <div class="card-num hidden" id="hl-next">?</div>
+          <div class="hl-btns">
+            <button id="hl-high" class="pill-btn primary">Higher ▲</button>
+            <button id="hl-low" class="pill-btn">Lower ▼</button>
+          </div>
+        </div>
+        <p id="hl-stat" class="micro">You 3 HP · Enemy 3 HP</p>
+        <div class="card-links">
+          <a href="https://warpmanzx.itch.io/1-to-6" target="_blank" rel="noopener">Play full WebGL build on itch.io</a>
+        </div>
+      </article>
+
+      <!-- 5. Video / TikTok Visual Phone Mockup -->
+      <article class="card glass">
+        <div class="visual-head">
+          <span class="mono">DAVINCI RESOLVE · CAPCUT · TIKTOK</span>
+          <span class="badge">17K–31K Views</span>
+        </div>
+        <h2>Short-Form Video &amp; TTS Subtitles</h2>
+        <div class="phone-mock">
+          <div class="phone-screen">
+            <div class="phone-top">@laundry.service.id · 18 posts</div>
+            <div class="subtitle-demo">
+              <span class="w active">SERVIS</span>
+              <span class="w">MESIN</span>
+              <span class="w">LAUNDRY</span>
+              <span class="w">CEPAT</span>
+            </div>
+            <div class="phone-metrics">
+              <span>👁 17K–31K</span>
+              <span>🎙 ID TTS</span>
+              <span>✂ 8 clips</span>
+            </div>
+          </div>
+        </div>
+        <p class="micro">Built a local laundry equipment company's TikTok/Instagram from zero: shooting, editing, TTS voiceover, transitions, word-highlight subtitles.</p>
+      </article>
+
+      <!-- 6. Godot & Python Games Live Canvas Mini-Arcade -->
+      <article class="card glass span-2">
+        <div class="visual-head">
+          <span class="mono">GODOT 4 · PYTHON PYGAME · 14 GAMES</span>
+          <span class="badge">Interactive Mini Preview</span>
+        </div>
+        <h2>Browser Game Logic Preview</h2>
+        <p class="micro">
+          From 8 Godot 4 games (Minesweeper, Tetris 7-bag, Snake, Billiards, Flappy, Pong...) and 6 Python games
+          (The Soul of Pac-Man BFS AI, Match-3 cascade, Backtracking Sudoku...). Click canvas to move/drop.
+        </p>
+        <div class="arcade-wrap">
+          <canvas id="arcade-canvas" width="600" height="220"></canvas>
+          <div class="arcade-hud">
+            <span class="mono">Mode: <strong id="arcade-mode">BFS Ghost Chase</strong></span>
+            <button id="arcade-switch" class="pill-btn">Switch Logic</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. Classroom Tools + Flash Modding -->
+      <article class="card glass">
+        <div class="visual-head">
+          <span class="mono">PYTHON TKINTER · REVERSE ENGINEERING</span>
+          <span class="badge">Tools &amp; Debugging</span>
+        </div>
+        <h2>Desktop Tools &amp; AS3 Modding</h2>
+        <div class="chips">
+          <span>Wheel Spinner</span>
+          <span>Group Randomizer</span>
+          <span>Assignment Lottery</span>
+          <span>Job Tracker</span>
+          <span>Portfolio Generator</span>
+        </div>
+        <p class="micro">
+          <b>Flash Modding:</b> mapped ~3,000 AS3 scripts to replace dead servers with local SharedObject storage
+          (Bloons Monkey City), fixed Error #1034 / #1056 decompilation artifacts, patched 6 Ninja Kiwi games + Arcuz 2 combat/crafting.
+        </p>
+      </article>
+    </section>
+
+    <!-- COMPACT CREDENTIALS / TIMELINE / CONTACT -->
+    <section class="footer-grid">
+      <div class="glass compact-box">
+        <span class="mono">EXPERIENCE</span>
+        <ul class="tight">
+          <li><b>2026–Now:</b> Freelance Social Media Manager (TikTok/IG from zero → 17K–31K views)</li>
+          <li><b>2025–2026:</b> ICT &amp; Python Teacher, SMA HFO Depok</li>
+          <li><b>2025–Now:</b> Independent Software Developer (21 products on Play/itch.io)</li>
+          <li><b>2022:</b> Operational Excellence Intern, Ortholite (27-shift skill matrix)</li>
+        </ul>
       </div>
 
-      <div class="contact-grid">
-        <div class="contact-info card">
-          <h3>Direct channels</h3>
-          <p class="muted">Best for full-time roles, freelance projects, or collaboration.</p>
-          <div class="contact-links">
-            <button id="copy-email-2" class="btn subtle" data-email="alex@example.com">📋 Copy alex@example.com</button>
-            <a href="https://github.com" target="_blank" rel="noopener" class="btn ghost">GitHub</a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener" class="btn ghost">LinkedIn</a>
-          </div>
-          <div class="wall-section">
-            <h4>Recent local notes</h4>
-            <ul id="wall-list"></ul>
-          </div>
-        </div>
+      <div class="glass compact-box">
+        <span class="mono">EDUCATION &amp; CERTS</span>
+        <ul class="tight">
+          <li><b>B.Eng Industrial Engineering</b> — President University (GPA 3.11)</li>
+          <li><b>EF SET C2 Proficient</b> (76/100)</li>
+          <li><b>freeCodeCamp:</b> Scientific Computing w/ Python, Responsive Web Design, Data Analysis w/ Python</li>
+          <li><b>Kaggle Learn:</b> 17 certificates</li>
+        </ul>
+      </div>
 
-        <form id="signal-form" class="contact-form card" novalidate>
-          <label>Name
-            <input type="text" id="sig-name" placeholder="Your name" required>
-          </label>
-          <label>Email
-            <input type="email" id="sig-email" placeholder="you@example.com" required>
-          </label>
-          <label>Message
-            <textarea id="sig-msg" rows="4" placeholder="Tell me about your project or role..." required></textarea>
-          </label>
-          <button type="submit" class="btn primary">Send Message</button>
-          <p id="sig-status" class="muted" aria-live="polite"></p>
-        </form>
+      <div class="glass compact-box contact-box">
+        <span class="mono">CONTACT</span>
+        <p class="mono email-line" id="mail-text">yosefsetiawan2001@gmail.com</p>
+        <div class="card-links">
+          <button id="copy-email-2" class="pill-btn primary" data-mail="yosefsetiawan2001@gmail.com">Copy Email</button>
+          <a href="https://linkedin.com/in/yosef-setiawan-285422171" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/cloudBV" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://cloudbv.itch.io" target="_blank" rel="noopener">itch.io</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p>© <span id="year"></span> Alex Rivera · Built with HTML, CSS & vanilla JS on GitHub Pages</p>
-      <button id="back-top" class="link-btn">Back to top ↑</button>
-    </div>
-  </footer>
-
-  <!-- CASE STUDY MODAL -->
-  <div id="case-modal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div>
-          <span id="case-category" class="tag"></span>
-          <h3 id="case-title"></h3>
-        </div>
-        <button id="case-close" class="icon-btn">✕</button>
-      </div>
-      <div id="case-body" class="case-body"></div>
-    </div>
-  </div>
-
-  <!-- COMMAND PALETTE -->
-  <div id="cmd-modal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-box cmd-box">
-      <div class="cmd-header">
-        <span>Quick Navigation & Commands</span>
-        <button id="cmd-close" class="icon-btn">✕</button>
-      </div>
-      <input type="text" id="cmd-input" placeholder="Type: work, about, playground, theme light, matrix...">
-      <ul id="cmd-results" class="cmd-results"></ul>
-    </div>
-  </div>
-
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
   <script src="script.js"></script>
 </body>
 </html>
