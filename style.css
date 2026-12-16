@@ -43,3 +43,10 @@ dialog::backdrop{background:#0a0920e6}
 .case>div{border-top:3px solid var(--hi)}
 .case h3{font-size:1rem;margin:10px 0 0}
 .case p{margin:2px 0}
+.thumb{display:block;position:relative;font-style:normal;border-radius:12px;transition:translate .2s}
+.work:hover .thumb{translate:0 -6px}
+.work:hover img{translate:none}
+.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px;opacity:0}
+.thumb.playing video{opacity:1}
+.play::after{content:"▶";position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center;padding-left:4px;z-index:1}
+.play.playing::after{display:none}
