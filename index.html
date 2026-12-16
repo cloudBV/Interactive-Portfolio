@@ -3,139 +3,307 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>cloudBV | Interactive Portfolio</title>
+  <title>Interactive Nexus — Generic Portfolio & Playground</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="navbar">
-    <a href="#hero" class="logo">cloud<span>BV</span></a>
-    <nav>
+  <!-- Background particle canvas & spotlight -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div id="spotlight" aria-hidden="true"></div>
+
+  <!-- Custom cursor -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Top HUD / Navbar -->
+  <header class="hud">
+    <a href="#hero" class="brand" data-magnetic>
+      <span class="brand-dot"></span> NEXUS<span>.dev</span>
+    </a>
+
+    <nav class="hud-nav">
       <a href="#projects">Projects</a>
+      <a href="#lab">Lab</a>
       <a href="#skills">Skills</a>
-      <a href="#playground">Playground</a>
-      <a href="#contact">Contact</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Signal</a>
     </nav>
-    <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+
+    <div class="hud-controls">
+      <span id="clock" class="hud-pill" title="Local time">00:00:00</span>
+      <span id="xp-pill" class="hud-pill" title="Interactions">XP: 0</span>
+      <button id="sound-toggle" class="icon-btn" data-magnetic title="Toggle UI sound">🔇</button>
+      <button id="theme-cycle" class="icon-btn" data-magnetic title="Cycle theme">🌓</button>
+      <button id="cmd-open" class="icon-btn" data-magnetic title="Command Palette (Ctrl+K)">⌘K</button>
+    </div>
   </header>
 
   <main>
     <!-- HERO -->
     <section id="hero" class="hero">
-      <p class="eyebrow">Hello, I'm</p>
-      <h1>CloudBV</h1>
-      <h2 class="typing-wrap">
-        I build <span id="typing-text"></span><span class="cursor">|</span>
-      </h2>
-      <p class="hero-sub">
-        An interactive portfolio showcasing web experiments, front-end projects,
-        and client-side JavaScript tools. Everything runs right in your browser.
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn primary">Explore Projects</a>
-        <a href="#contact" class="btn ghost">Get in Touch</a>
+      <div class="hero-card tilt-card" id="hero-tilt">
+        <div class="eyebrow">INTERACTIVE PORTFOLIO · GENERIC EDITION</div>
+        <h1 class="hero-title" id="hero-name" contenteditable="true" spellcheck="false" title="Click to edit name">
+          Your Name
+        </h1>
+        <h2 class="typing-line">
+          I craft <span id="typing-text"></span><span class="cursor">|</span>
+        </h2>
+        <p class="hero-sub">
+          Everything here is live and hands-on. Drag cards, launch mini-apps,
+          synthesize sounds, paint on canvas, bend physics, and run commands with
+          <kbd>Ctrl</kbd> + <kbd>K</kbd>.
+        </p>
+        <div class="hero-actions">
+          <a href="#lab" class="btn primary ripple" data-magnetic>Open Interactive Lab</a>
+          <button id="hero-confetti" class="btn ghost ripple" data-magnetic>Burst Particles</button>
+          <button id="cmd-hint" class="btn subtle ripple" data-magnetic>Try Ctrl+K</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong id="stat-clicks">0</strong><span>Interactions</span></div>
+          <div class="stat"><strong id="stat-ach">0/8</strong><span>Achievements</span></div>
+          <div class="stat"><strong id="stat-best">0</strong><span>Game High Score</span></div>
+        </div>
       </div>
     </section>
 
     <!-- PROJECTS -->
     <section id="projects" class="section">
       <div class="section-head">
-        <h2>Projects</h2>
-        <input type="search" id="project-search" placeholder="Search projects..." aria-label="Search projects">
+        <div>
+          <h2>Interactive Projects</h2>
+          <p class="muted">Drag cards to rearrange (saved locally), filter them, or launch live demos.</p>
+        </div>
+        <div class="project-tools">
+          <input type="search" id="project-search" placeholder="Search projects..." aria-label="Search projects">
+          <button id="shuffle-projects" class="btn subtle ripple" data-magnetic>Shuffle</button>
+          <button id="reset-projects" class="btn subtle ripple" data-magnetic>Reset Layout</button>
+        </div>
       </div>
 
       <div class="filters" id="project-filters">
         <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="web">Web</button>
-        <button class="filter-btn" data-filter="js">JavaScript</button>
-        <button class="filter-btn" data-filter="ui">UI / UX</button>
+        <button class="filter-btn" data-filter="canvas">Canvas</button>
+        <button class="filter-btn" data-filter="audio">Audio</button>
+        <button class="filter-btn" data-filter="physics">Physics</button>
+        <button class="filter-btn" data-filter="game">Game</button>
       </div>
 
       <div class="project-grid" id="project-grid">
-        <article class="project-card" data-category="web ui" data-title="Interactive Portfolio">
-          <span class="tag">Web · UI</span>
-          <h3>Interactive Portfolio</h3>
-          <p>This very site: theme switching, live filtering, and scroll animations built with vanilla JS.</p>
+        <article class="project-card tilt-card" draggable="true" data-id="paint" data-category="canvas" data-title="Glow Paint Studio">
+          <div class="card-head">
+            <span class="tag">Canvas</span>
+            <span class="drag-hint">⋮⋮ drag</span>
+          </div>
+          <h3>Glow Paint Studio</h3>
+          <p>Neon brush drawing tool with symmetry mode and PNG export.</p>
+          <button class="btn primary ripple launch-demo" data-demo="paint">Launch Live Demo</button>
         </article>
 
-        <article class="project-card" data-category="js" data-title="Task Tracker">
-          <span class="tag">JavaScript</span>
-          <h3>Task Tracker</h3>
-          <p>Client-side todo app with localStorage persistence and filterable states.</p>
+        <article class="project-card tilt-card" draggable="true" data-id="synth" data-category="audio" data-title="Web Audio Synth Pads">
+          <div class="card-head">
+            <span class="tag">Audio</span>
+            <span class="drag-hint">⋮⋮ drag</span>
+          </div>
+          <h3>Web Audio Synth Pads</h3>
+          <p>Zero-dependency 8-pad synthesizer powered by the Web Audio API.</p>
+          <button class="btn primary ripple launch-demo" data-demo="synth">Launch Live Demo</button>
         </article>
 
-        <article class="project-card" data-category="js web" data-title="Weather Dashboard">
-          <span class="tag">Web · JS</span>
-          <h3>Weather Dashboard</h3>
-          <p>Fetches live data from a public API and renders responsive forecast cards.</p>
+        <article class="project-card tilt-card" draggable="true" data-id="physics" data-category="physics" data-title="Gravity Ball Pit">
+          <div class="card-head">
+            <span class="tag">Physics</span>
+            <span class="drag-hint">⋮⋮ drag</span>
+          </div>
+          <h3>Gravity Ball Pit</h3>
+          <p>Click to spawn bouncing orbs with gravity, walls, and repulsion.</p>
+          <button class="btn primary ripple launch-demo" data-demo="physics">Launch Live Demo</button>
         </article>
 
-        <article class="project-card" data-category="ui" data-title="CSS Component Lab">
-          <span class="tag">UI / UX</span>
-          <h3>CSS Component Lab</h3>
-          <p>A collection of accessible buttons, cards, modals, and form patterns.</p>
+        <article class="project-card tilt-card" draggable="true" data-id="reaction" data-category="game" data-title="Target Rush Mini-Game">
+          <div class="card-head">
+            <span class="tag">Game</span>
+            <span class="drag-hint">⋮⋮ drag</span>
+          </div>
+          <h3>Target Rush Mini-Game</h3>
+          <p>20-second click rush with combo multiplier and saved high score.</p>
+          <button class="btn primary ripple launch-demo" data-demo="reaction">Launch Live Demo</button>
         </article>
       </div>
-      <p id="no-results" class="hidden">No projects match your search.</p>
     </section>
 
-    <!-- SKILLS -->
+    <!-- INTERACTIVE LAB -->
+    <section id="lab" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Interactive Lab</h2>
+          <p class="muted">Five live browser toys. No server, no backend, all state in-browser.</p>
+        </div>
+      </div>
+
+      <div class="lab-tabs" role="tablist">
+        <button class="lab-tab active" data-tab="canvas">🎨 Canvas Studio</button>
+        <button class="lab-tab" data-tab="audio">🎹 Synth & Visualizer</button>
+        <button class="lab-tab" data-tab="physics">🪐 Physics Pit</button>
+        <button class="lab-tab" data-tab="theme">🎛️ Theme Studio</button>
+        <button class="lab-tab" data-tab="game">🎯 Target Rush</button>
+      </div>
+
+      <!-- TAB 1: CANVAS -->
+      <div class="lab-panel active" id="tab-canvas">
+        <div class="lab-toolbar">
+          <label>Brush <input type="range" id="brush-size" min="2" max="40" value="10"></label>
+          <label>Hue <input type="range" id="brush-hue" min="0" max="360" value="200"></label>
+          <label class="check"><input type="checkbox" id="symmetry-mode" checked> Mirror Symmetry</label>
+          <button id="canvas-clear" class="btn subtle ripple" data-magnetic>Clear</button>
+          <button id="canvas-export" class="btn primary ripple" data-magnetic>Download PNG</button>
+        </div>
+        <canvas id="paint-canvas" class="lab-canvas"></canvas>
+      </div>
+
+      <!-- TAB 2: AUDIO -->
+      <div class="lab-panel" id="tab-audio">
+        <div class="lab-toolbar">
+          <button id="audio-init" class="btn primary ripple" data-magnetic>Enable Audio</button>
+          <button id="audio-loop" class="btn subtle ripple" data-magnetic>Toggle Arpeggio Loop</button>
+          <span id="audio-status" class="muted">Click Enable Audio to start</span>
+        </div>
+        <div class="pad-grid" id="pad-grid">
+          <button class="pad" data-note="261.63">C4</button>
+          <button class="pad" data-note="293.66">D4</button>
+          <button class="pad" data-note="329.63">E4</button>
+          <button class="pad" data-note="349.23">F4</button>
+          <button class="pad" data-note="392.00">G4</button>
+          <button class="pad" data-note="440.00">A4</button>
+          <button class="pad" data-note="493.88">B4</button>
+          <button class="pad" data-note="523.25">C5</button>
+        </div>
+        <canvas id="viz-canvas" class="lab-canvas short"></canvas>
+      </div>
+
+      <!-- TAB 3: PHYSICS -->
+      <div class="lab-panel" id="tab-physics">
+        <div class="lab-toolbar">
+          <button id="physics-spawn" class="btn primary ripple" data-magnetic>Spawn 10 Balls</button>
+          <label>Gravity <input type="range" id="gravity-slider" min="0" max="20" value="8"></label>
+          <label class="check"><input type="checkbox" id="physics-repel" checked> Mouse Repel</label>
+          <button id="physics-clear" class="btn subtle ripple" data-magnetic>Clear</button>
+        </div>
+        <canvas id="physics-canvas" class="lab-canvas"></canvas>
+      </div>
+
+      <!-- TAB 4: THEME -->
+      <div class="lab-panel" id="tab-theme">
+        <div class="theme-studio">
+          <label>Accent Hue <input type="range" id="var-hue" min="0" max="360" value="220"></label>
+          <label>Accent Saturation <input type="range" id="var-sat" min="20" max="100" value="90"></label>
+          <label>Card Radius <input type="range" id="var-radius" min="0" max="32" value="14"></label>
+          <label>Glow Strength <input type="range" id="var-glow" min="0" max="30" value="12"></label>
+          <button id="theme-reset" class="btn subtle ripple" data-magnetic>Reset Theme</button>
+        </div>
+      </div>
+
+      <!-- TAB 5: GAME -->
+      <div class="lab-panel" id="tab-game">
+        <div class="lab-toolbar">
+          <button id="game-start" class="btn primary ripple" data-magnetic>Start 20s Rush</button>
+          <span>Score: <strong id="game-score">0</strong></span>
+          <span>Time: <strong id="game-time">20</strong>s</span>
+          <span>Best: <strong id="game-best">0</strong></span>
+        </div>
+        <div id="game-area" class="game-area">
+          <span class="muted">Press Start and click targets fast!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS RADAR -->
     <section id="skills" class="section">
-      <h2>Skills</h2>
-      <div class="skills-list">
-        <div class="skill">
-          <div class="skill-label"><span>HTML & CSS</span><span>90%</span></div>
-          <div class="bar"><div class="fill" data-width="90%"></div></div>
+      <div class="section-head">
+        <div>
+          <h2>Interactive Skill Radar</h2>
+          <p class="muted">Click the labels or drag the sliders to tweak your build live.</p>
         </div>
-        <div class="skill">
-          <div class="skill-label"><span>JavaScript</span><span>80%</span></div>
-          <div class="bar"><div class="fill" data-width="80%"></div></div>
-        </div>
-        <div class="skill">
-          <div class="skill-label"><span>Git & GitHub</span><span>85%</span></div>
-          <div class="bar"><div class="fill" data-width="85%"></div></div>
-        </div>
-        <div class="skill">
-          <div class="skill-label"><span>UI / UX Design</span><span>75%</span></div>
-          <div class="bar"><div class="fill" data-width="75%"></div></div>
+      </div>
+      <div class="radar-layout">
+        <canvas id="radar-canvas" width="360" height="360"></canvas>
+        <div class="radar-controls" id="radar-controls">
+          <label>Frontend <input type="range" data-skill="0" min="20" max="100" value="90"><span>90</span></label>
+          <label>JavaScript <input type="range" data-skill="1" min="20" max="100" value="85"><span>85</span></label>
+          <label>Canvas / WebGL <input type="range" data-skill="2" min="20" max="100" value="78"><span>78</span></label>
+          <label>Audio / Web API <input type="range" data-skill="3" min="20" max="100" value="74"><span>74</span></label>
+          <label>UI / Interaction <input type="range" data-skill="4" min="20" max="100" value="88"><span>88</span></label>
+          <label>Problem Solving <input type="range" data-skill="5" min="20" max="100" value="92"><span>92</span></label>
         </div>
       </div>
     </section>
 
-    <!-- PLAYGROUND -->
-    <section id="playground" class="section">
-      <h2>Playground</h2>
-      <div class="playground-card">
-        <p id="quote-display">Click the button for a random dev quote.</p>
-        <button id="quote-btn" class="btn primary">Generate Quote</button>
+    <!-- JOURNEY SCRUBBER -->
+    <section id="journey" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Journey Timeline</h2>
+          <p class="muted">Drag the scrubber to morph through phases.</p>
+        </div>
+      </div>
+      <div class="journey-box">
+        <input type="range" id="journey-range" min="0" max="3" value="0" step="1">
+        <div class="journey-card" id="journey-card">
+          <span id="journey-year" class="tag">2023</span>
+          <h3 id="journey-title">Foundation</h3>
+          <p id="journey-desc">Started experimenting with HTML, CSS layouts, and browser fundamentals.</p>
+        </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
+    <!-- SIGNAL / CONTACT -->
     <section id="contact" class="section">
-      <h2>Contact</h2>
-      <form id="contact-form" class="contact-form" novalidate>
-        <div class="field">
-          <label for="name">Name</label>
-          <input type="text" id="name" required placeholder="Your name">
+      <div class="section-head">
+        <div>
+          <h2>Send a Signal</h2>
+          <p class="muted">Validated in-browser, saved to your local message wall, and launches a canvas packet.</p>
         </div>
-        <div class="field">
-          <label for="email">Email</label>
-          <input type="email" id="email" required placeholder="you@example.com">
+      </div>
+      <div class="signal-layout">
+        <form id="signal-form" class="signal-form" novalidate>
+          <label>Name <input type="text" id="sig-name" placeholder="Your name" required></label>
+          <label>Email <input type="email" id="sig-email" placeholder="you@example.com" required></label>
+          <label>Message <textarea id="sig-msg" rows="3" placeholder="Say something..." required></textarea></label>
+          <button type="submit" class="btn primary ripple" data-magnetic>Transmit Signal</button>
+          <p id="sig-status" class="muted"></p>
+        </form>
+        <div class="message-wall">
+          <h3>Local Message Wall</h3>
+          <ul id="wall-list"></ul>
         </div>
-        <div class="field">
-          <label for="message">Message</label>
-          <textarea id="message" rows="4" required placeholder="Say hello..."></textarea>
-        </div>
-        <button type="submit" class="btn primary">Send Message</button>
-        <p id="form-status" class="form-status" aria-live="polite"></p>
-      </form>
+      </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p>© <span id="year"></span> CloudBV · Built with HTML, CSS & JS on GitHub Pages</p>
-  </footer>
+  <!-- COMMAND PALETTE -->
+  <div id="cmd-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box cmd-box">
+      <div class="cmd-header">
+        <span>⌘ Command Palette</span>
+        <button id="cmd-close" class="icon-btn">✕</button>
+      </div>
+      <input type="text" id="cmd-input" placeholder="Type a command: help, theme neon, confetti, matrix, goto lab...">
+      <ul id="cmd-results" class="cmd-results"></ul>
+    </div>
+  </div>
 
+  <!-- DEMO MODAL -->
+  <div id="demo-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box demo-box">
+      <div class="modal-header">
+        <h3 id="demo-title">Live Demo</h3>
+        <button id="demo-close" class="icon-btn">✕</button>
+      </div>
+      <div id="demo-content" class="demo-content"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
