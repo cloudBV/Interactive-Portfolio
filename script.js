@@ -1,828 +1,384 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const $ = (s, ctx = document) => ctx.querySelector(s);
-  const $$ = (s, ctx = document) => [...ctx.querySelectorAll(s)];
-  const store = {
-    get(k, fb) { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
-  };
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
-  /* ---------- DATA: PROJECTS / EXPERIENCE / SKILLS ---------- */
-  const PROJECTS = [
-    {
-      id: 'atlas-dashboard',
-      title: 'Atlas Analytics Dashboard',
-      category: 'webapp',
-      categoryLabel: 'Web App',
-      year: '2025',
-      summary: 'Modular reporting interface with filterable charts, saved views, and keyboard-first navigation.',
-      skills: ['JavaScript', 'UI Architecture', 'Data Viz'],
-      caseStudy: {
-        problem: 'Teams needed a fast, low-friction way to inspect large datasets without heavy client bundles.',
-        solution: 'Built a component-driven dashboard with client-side state, virtualized lists, and shareable filter URLs.',
-        impact: ['60% faster initial load', 'Keyboard-accessible navigation', 'Reusable chart card system'],
-        demoType: 'theme'
-      }
-    },
-    {
-      id: 'canvas-studio',
-      title: 'Glow Canvas Studio',
-      category: 'interactive',
-      categoryLabel: 'Interactive',
-      year: '2025',
-      summary: 'Browser drawing tool featuring symmetric neon brushes, live HSL controls, and one-click PNG export.',
-      skills: ['Canvas API', 'UI Architecture', 'Interaction'],
-      caseStudy: {
-        problem: 'Wanted a zero-dependency canvas editor that feels immediate and exports clean assets.',
-        solution: 'Layered pointer events with shadow-blur strokes, mirror-symmetry math, and client-side PNG encoding.',
-        impact: ['Smooth 60fps drawing', 'Symmetry mode', 'Instant local export'],
-        demoType: 'paint'
-      }
-    },
-    {
-      id: 'synth-pads',
-      title: 'Browser Synth & Visualizer',
-      category: 'interactive',
-      categoryLabel: 'Interactive',
-      year: '2024',
-      summary: '8-pad Web Audio synthesizer with arpeggio sequencer and real-time bar visualizer.',
-      skills: ['Web Audio', 'Canvas API', 'Interaction'],
-      caseStudy: {
-        problem: 'Demonstrate audio synthesis in the browser with zero external libraries.',
-        solution: 'Used Web Audio oscillators/gain envelopes and an animated canvas visualizer synced to playback.',
-        impact: ['Polyphonic pads', 'Loopable arpeggio', 'Lightweight audio engine'],
-        demoType: 'synth'
-      }
-    },
-    {
-      id: 'design-lab',
-      title: 'Design System & Component Lab',
-      category: 'tooling',
-      categoryLabel: 'Tooling & UI',
-      year: '2024',
-      summary: 'Accessible component library with tokenized theming, focus states, and responsive layout primitives.',
-      skills: ['UI Architecture', 'Accessibility', 'JavaScript'],
-      caseStudy: {
-        problem: 'Inconsistent UI patterns slowed down new feature delivery.',
-        solution: 'Created reusable buttons, cards, modals, and form patterns driven by CSS variables.',
-        impact: ['40% less CSS duplication', 'Consistent focus accessibility', 'Live theme token studio'],
-        demoType: 'theme'
-      }
-    },
-    {
-      id: 'physics-sandbox',
-      title: 'Physics Sandbox',
-      category: 'interactive',
-      categoryLabel: 'Interactive',
-      year: '2025',
-      summary: '2D gravity and collision toy with mouse repulsion and adjustable simulation parameters.',
-      skills: ['Canvas API', 'JavaScript', 'Interaction'],
-      caseStudy: {
-        problem: 'Explore real-time physics loops without a heavy engine.',
-        solution: 'Implemented lightweight particle velocity, wall collisions, and cursor repulsion forces.',
-        impact: ['Zero library overhead', 'Live gravity slider', 'Click-to-spawn interactivity'],
-        demoType: 'physics'
-      }
-    },
-    {
-      id: 'focus-rush',
-      title: 'Focus Rush Micro-Game',
-      category: 'interactive',
-      categoryLabel: 'Interactive',
-      year: '2024',
-      summary: 'Timed reaction mini-game with local high-score persistence and instant replay loop.',
-      skills: ['JavaScript', 'Interaction', 'UI Architecture'],
-      caseStudy: {
-        problem: 'Build a tight, replayable game loop that runs in under a few kilobytes of JS.',
-        solution: 'Used request-state timing, DOM target spawning, and localStorage best-score tracking.',
-        impact: ['Instant start/replay', 'Persistent high score', 'Responsive hit targets'],
-        demoType: 'game'
-      }
-    }
-  ];
-
-  const EXPERIENCE = [
-    {
-      year: '2025–Now',
-      role: 'Front-End Engineer · Product & Interactive UI',
-      points: [
-        'Designing and shipping customer-facing interfaces with vanilla JS and modern CSS.',
-        'Building reusable UI systems, interaction prototypes, and browser-native media tools.',
-        'Focusing on performance budgets, accessibility, and static-first deployment.'
-      ]
-    },
-    {
-      year: '2024',
-      role: 'Web Developer · Client Projects',
-      points: [
-        'Delivered responsive dashboards, landing pages, and interactive prototypes.',
-        'Collaborated on UX flows, component states, and cross-browser QA.'
-      ]
-    },
-    {
-      year: '2023',
-      role: 'Junior Developer · Foundations',
-      points: [
-        'Built semantic HTML/CSS layouts and learned DOM, Canvas, and Git workflows.',
-        'Started publishing interactive experiments and portfolio tools on GitHub Pages.'
-      ]
-    }
-  ];
-
-  const SKILLS = [
-    { name: 'JavaScript', level: 88, desc: 'DOM, state, Canvas 2D, Web Audio, localStorage.' },
-    { name: 'UI Architecture', level: 85, desc: 'Responsive layouts, design tokens, component patterns.' },
-    { name: 'Canvas API', level: 80, desc: 'Custom rendering, animation loops, visualizers.' },
-    { name: 'Interaction', level: 86, desc: 'Micro-interactions, keyboard UX, motion polish.' },
-    { name: 'Web Audio', level: 74, desc: 'Oscillators, envelopes, browser sound toys.' },
-    { name: 'Accessibility', level: 82, desc: 'Semantic HTML, focus management, reduced-motion.' }
-  ];
-
-  /* ---------- STATE & HELPERS ---------- */
-  let interactions = store.get('pf_interactions', 0);
-  const bumpInteraction = (n = 1) => {
-    interactions += n;
-    store.set('pf_interactions', interactions);
-    $('#stat-interactions').textContent = interactions;
-  };
-  $('#stat-interactions').textContent = interactions;
-  $('#stat-projects').textContent = PROJECTS.length;
-  $('#year').textContent = new Date().getFullYear();
-
+  /* Toast + Email Copy */
   const toast = $('#toast');
-  let toastTimer;
-  function showToast(msg) {
+  let toastT;
+  const showToast = (msg) => {
     toast.textContent = msg;
     toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
-  }
+    clearTimeout(toastT);
+    toastT = setTimeout(() => toast.classList.remove('show'), 2000);
+  };
 
-  /* ---------- THEME + SOUND + CLOCK ---------- */
-  const root = document.documentElement;
-  const themeBtn = $('#theme-toggle');
-  let currentTheme = store.get('pf_theme', 'dark');
-  root.setAttribute('data-theme', currentTheme);
-  themeBtn.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
-  themeBtn.addEventListener('click', () => {
-    currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', currentTheme);
-    store.set('pf_theme', currentTheme);
-    themeBtn.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
-    bumpInteraction();
-  });
-
-  let soundOn = store.get('pf_sound', false);
-  let audioCtx = null;
-  const soundBtn = $('#sound-toggle');
-  soundBtn.textContent = soundOn ? '🔊' : '🔇';
-  function beep(freq = 520, dur = 0.06, vol = 0.04) {
-    if (!soundOn) return;
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.frequency.value = freq;
-    g.gain.setValueAtTime(vol, audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-    o.connect(g).connect(audioCtx.destination);
-    o.start();
-    o.stop(audioCtx.currentTime + dur);
-  }
-  soundBtn.addEventListener('click', () => {
-    soundOn = !soundOn;
-    store.set('pf_sound', soundOn);
-    soundBtn.textContent = soundOn ? '🔊' : '🔇';
-    if (soundOn) beep(620);
-  });
-
-  setInterval(() => {
-    $('#clock').textContent = new Date().toLocaleTimeString([], { hour12: false });
-  }, 1000);
-
-  /* ---------- COPY EMAIL ---------- */
-  $$('#copy-email, #copy-email-2').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const email = btn.dataset.email;
-      try {
-        await navigator.clipboard.writeText(email);
-        showToast(`Copied ${email}`);
-      } catch {
-        showToast(email);
+  $$('[data-mail]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mail = btn.dataset.mail;
+      const done = () => showToast(`Copied ${mail}`);
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(mail).then(done).catch(done);
+      } else {
+        done();
       }
-      beep(700);
-      bumpInteraction();
     });
   });
 
-  /* ---------- TYPING EFFECT ---------- */
-  const phrases = [
-    'clean product interfaces.',
-    'interactive web tools.',
-    'browser-native experiences.',
-    'fast static portfolios.'
-  ];
-  const typingEl = $('#typing-text');
-  let pIdx = 0, cIdx = 0, del = false;
-  (function type() {
-    const cur = phrases[pIdx];
-    typingEl.textContent = del ? cur.slice(0, --cIdx) : cur.slice(0, ++cIdx);
-    if (!del && cIdx === cur.length) { del = true; return setTimeout(type, 1300); }
-    if (del && cIdx === 0) { del = false; pIdx = (pIdx + 1) % phrases.length; }
-    setTimeout(type, del ? 32 : 68);
-  })();
-
-  /* ---------- 3D TILT ---------- */
-  $$('.tilt-card').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `perspective(900px) rotateY(${px * 5}deg) rotateX(${-py * 5}deg)`;
-    });
-    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-  });
-
-  /* ---------- BACKGROUND CONSTELLATION ---------- */
-  const bgCanvas = $('#bg-canvas');
-  const bgCtx = bgCanvas.getContext('2d');
-  let particles = [], mx = innerWidth / 2, my = innerHeight / 2;
-
+  /* Background constellation */
+  const bg = $('#bg-net');
+  const bctx = bg.getContext('2d');
+  let pts = [], mx = innerWidth / 2, my = innerHeight / 2;
   function resizeBg() {
-    bgCanvas.width = innerWidth;
-    bgCanvas.height = innerHeight;
-    const count = Math.min(60, Math.floor(innerWidth / 24));
-    particles = Array.from({ length: count }, () => ({
-      x: Math.random() * bgCanvas.width,
-      y: Math.random() * bgCanvas.height,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      r: 1 + Math.random() * 1.6
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    bg.width = innerWidth * dpr;
+    bg.height = innerHeight * dpr;
+    bg.style.width = innerWidth + 'px';
+    bg.style.height = innerHeight + 'px';
+    bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(55, Math.floor(innerWidth / 26));
+    pts = Array.from({ length: count }, () => ({
+      x: Math.random() * innerWidth,
+      y: Math.random() * innerHeight,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: 1.2 + Math.random() * 1.4
     }));
   }
   resizeBg();
-  window.addEventListener('resize', resizeBg);
-  window.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    root.style.setProperty('--mx', `${mx}px`);
-    root.style.setProperty('--my', `${my}px`);
-  });
+  addEventListener('resize', resizeBg);
+  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
 
-  function getAccent() {
-    return getComputedStyle(root).getPropertyValue('--accent').trim() || '#60a5fa';
-  }
-  (function bgLoop() {
-    bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-    const accent = getAccent();
-    particles.forEach((p, i) => {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > bgCanvas.width) p.vx *= -1;
-      if (p.y < 0 || p.y > bgCanvas.height) p.vy *= -1;
-      bgCtx.beginPath();
-      bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      bgCtx.fillStyle = accent;
-      bgCtx.globalAlpha = 0.4;
-      bgCtx.fill();
-      for (let j = i + 1; j < particles.length; j++) {
-        const q = particles[j], d = Math.hypot(p.x - q.x, p.y - q.y);
-        if (d < 110) {
-          bgCtx.beginPath();
-          bgCtx.moveTo(p.x, p.y);
-          bgCtx.lineTo(q.x, q.y);
-          bgCtx.strokeStyle = accent;
-          bgCtx.globalAlpha = (1 - d / 110) * 0.14;
-          bgCtx.stroke();
+  let lastT = performance.now();
+  function bgLoop(now) {
+    const dt = Math.min((now - lastT) / 16.67, 3);
+    lastT = now;
+    bctx.clearRect(0, 0, innerWidth, innerHeight);
+    pts.forEach((p, i) => {
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (p.x < 0 || p.x > innerWidth) p.vx *= -1;
+      if (p.y < 0 || p.y > innerHeight) p.vy *= -1;
+      const dx = mx - p.x, dy = my - p.y, d = Math.hypot(dx, dy);
+      if (d < 120 && d > 1) { p.x -= (dx / d) * 1.2; p.y -= (dy / d) * 1.2; }
+      bctx.beginPath();
+      bctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      bctx.fillStyle = '#38bdf8';
+      bctx.globalAlpha = 0.55;
+      bctx.fill();
+      for (let j = i + 1; j < pts.length; j++) {
+        const q = pts[j], dd = Math.hypot(p.x - q.x, p.y - q.y);
+        if (dd < 110) {
+          bctx.beginPath();
+          bctx.moveTo(p.x, p.y);
+          bctx.lineTo(q.x, q.y);
+          bctx.strokeStyle = '#38bdf8';
+          bctx.globalAlpha = (1 - dd / 110) * 0.16;
+          bctx.stroke();
         }
       }
     });
-    bgCtx.globalAlpha = 1;
+    bctx.globalAlpha = 1;
     requestAnimationFrame(bgLoop);
-  })();
-
-  /* ---------- RENDER WORK ---------- */
-  const grid = $('#project-grid');
-  const searchInput = $('#project-search');
-  const noResults = $('#no-results');
-  const skillBanner = $('#active-skill-banner');
-  const activeSkillName = $('#active-skill-name');
-  let activeFilter = 'all';
-  let activeSkill = '';
-
-  function renderProjects() {
-    const q = searchInput.value.trim().toLowerCase();
-    const list = PROJECTS.filter(p => {
-      const catOk = activeFilter === 'all' || p.category === activeFilter;
-      const skillOk = !activeSkill || p.skills.some(s => s.toLowerCase() === activeSkill.toLowerCase());
-      const textOk = !q || p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q) || p.skills.join(' ').toLowerCase().includes(q);
-      return catOk && skillOk && textOk;
-    });
-
-    noResults.classList.toggle('hidden', list.length > 0);
-    grid.innerHTML = list.map(p => `
-      <article class="project-card">
-        <div class="project-top">
-          <span class="tag">${p.categoryLabel}</span>
-          <span>${p.year}</span>
-        </div>
-        <h3>${p.title}</h3>
-        <p>${p.summary}</p>
-        <div class="project-meta">
-          ${p.skills.map(s => `<button class="skill-pill" data-skill="${s}">${s}</button>`).join('')}
-        </div>
-        <div class="project-actions">
-          <button class="btn primary case-btn" data-id="${p.id}">Case Study</button>
-          ${p.caseStudy.demoType ? `<button class="btn subtle demo-btn" data-demo="${p.caseStudy.demoType}">Live Preview</button>` : ''}
-        </div>
-      </article>
-    `).join('');
-
-    $$('.skill-pill', grid).forEach(b => b.addEventListener('click', () => {
-      activeSkill = b.dataset.skill;
-      activeSkillName.textContent = activeSkill;
-      skillBanner.classList.remove('hidden');
-      renderProjects();
-      bumpInteraction();
-      $('#work').scrollIntoView({ behavior: 'smooth' });
-    }));
-
-    $$('.case-btn', grid).forEach(b => b.addEventListener('click', () => {
-      const proj = PROJECTS.find(p => p.id === b.dataset.id);
-      openCaseStudy(proj);
-    }));
-
-    $$('.demo-btn', grid).forEach(b => b.addEventListener('click', () => {
-      $('#playground').scrollIntoView({ behavior: 'smooth' });
-      switchLabTab(b.dataset.demo);
-      bumpInteraction();
-    }));
   }
+  requestAnimationFrame(bgLoop);
 
-  $$('#project-filters .filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      $$('#project-filters .filter-btn').forEach(x => x.classList.remove('active'));
-      btn.classList.add('active');
-      activeFilter = btn.dataset.filter;
-      renderProjects();
-      bumpInteraction();
-    });
-  });
-  searchInput.addEventListener('input', renderProjects);
-  $('#clear-skill-filter').addEventListener('click', () => {
-    activeSkill = '';
-    skillBanner.classList.add('hidden');
-    renderProjects();
-  });
-  $('#view-toggle').addEventListener('click', e => {
-    grid.classList.toggle('list-view');
-    e.target.textContent = grid.classList.contains('list-view') ? 'Grid View' : 'List View';
-    bumpInteraction();
-  });
-  renderProjects();
-
-  /* ---------- CASE STUDY MODAL ---------- */
-  const caseModal = $('#case-modal');
-  function openCaseStudy(p) {
-    $('#case-category').textContent = `${p.categoryLabel} · ${p.year}`;
-    $('#case-title').textContent = p.title;
-    $('#case-body').innerHTML = `
-      <p>${p.summary}</p>
-      <h4>Problem</h4>
-      <p>${p.caseStudy.problem}</p>
-      <h4>Approach</h4>
-      <p>${p.caseStudy.solution}</p>
-      <h4>Highlights</h4>
-      <ul>${p.caseStudy.impact.map(i => `<li>${i}</li>`).join('')}</ul>
-      <h4>Stack</h4>
-      <div class="project-meta">${p.skills.map(s => `<span class="chip">${s}</span>`).join('')}</div>
-      ${p.caseStudy.demoType ? `<div style="margin-top:1rem"><button class="btn primary" id="case-demo-jump">Open Related Playground Demo</button></div>` : ''}
-    `;
-    caseModal.classList.remove('hidden');
-    bumpInteraction();
-    const jump = $('#case-demo-jump');
-    if (jump) jump.addEventListener('click', () => {
-      caseModal.classList.add('hidden');
-      $('#playground').scrollIntoView({ behavior: 'smooth' });
-      switchLabTab(p.caseStudy.demoType);
-    });
-  }
-  $('#case-close').addEventListener('click', () => caseModal.classList.add('hidden'));
-  caseModal.addEventListener('click', e => { if (e.target === caseModal) caseModal.classList.add('hidden'); });
-
-  /* ---------- EXPERIENCE TABS ---------- */
-  const expTabs = $('#exp-tabs');
-  const expDisplay = $('#exp-display');
-  function renderExp(idx) {
-    const e = EXPERIENCE[idx];
-    expDisplay.innerHTML = `
-      <h4>${e.year}</h4>
-      <div class="exp-role">${e.role}</div>
-      <ul>${e.points.map(pt => `<li>${pt}</li>`).join('')}</ul>
-    `;
-    $$('.exp-tab', expTabs).forEach((b, i) => b.classList.toggle('active', i === idx));
-  }
-  EXPERIENCE.forEach((e, i) => {
-    const b = document.createElement('button');
-    b.className = 'exp-tab' + (i === 0 ? ' active' : '');
-    b.textContent = e.year;
-    b.addEventListener('click', () => { renderExp(i); bumpInteraction(); });
-    expTabs.appendChild(b);
-  });
-  renderExp(0);
-
-  /* ---------- SKILLS + RADAR ---------- */
-  const skillsGrid = $('#skills-bars');
-  skillsGrid.innerHTML = SKILLS.map((s, i) => `
-    <div class="skill-card" data-skill="${s.name}">
-      <div class="skill-top"><span>${s.name}</span><span>${s.level}%</span></div>
-      <div class="bar"><div class="fill" data-width="${s.level}%"></div></div>
-      <div class="skill-desc">${s.desc}</div>
-    </div>
-  `).join('');
-
-  const fillObserver = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (en.isIntersecting) {
-        en.target.style.width = en.target.dataset.width;
-        fillObserver.unobserve(en.target);
-      }
-    });
-  }, { threshold: 0.3 });
-  $$('.fill', skillsGrid).forEach(f => fillObserver.observe(f));
-
-  $$('.skill-card', skillsGrid).forEach(c => c.addEventListener('click', () => {
-    activeSkill = c.dataset.skill;
-    activeSkillName.textContent = activeSkill;
-    skillBanner.classList.remove('hidden');
-    renderProjects();
-    $('#work').scrollIntoView({ behavior: 'smooth' });
-    bumpInteraction();
-  }));
-
-  const radarCanvas = $('#radar-canvas');
-  const radarCtx = radarCanvas.getContext('2d');
-  const radarList = $('#radar-list');
-  function drawRadar() {
-    const w = radarCanvas.width, h = radarCanvas.height;
-    const cx = w / 2, cy = h / 2, radius = 120;
-    radarCtx.clearRect(0, 0, w, h);
-    const accent = getAccent();
-    const n = SKILLS.length;
-
-    for (let ring = 1; ring <= 4; ring++) {
-      radarCtx.beginPath();
-      SKILLS.forEach((_, i) => {
-        const a = (Math.PI * 2 * i) / n - Math.PI / 2;
-        const r = (radius * ring) / 4;
-        const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
-        i === 0 ? radarCtx.moveTo(x, y) : radarCtx.lineTo(x, y);
-      });
-      radarCtx.closePath();
-      radarCtx.strokeStyle = 'rgba(148,163,184,0.25)';
-      radarCtx.stroke();
-    }
-
-    radarCtx.beginPath();
-    SKILLS.forEach((s, i) => {
-      const a = (Math.PI * 2 * i) / n - Math.PI / 2;
-      const r = (radius * s.level) / 100;
-      const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
-      i === 0 ? radarCtx.moveTo(x, y) : radarCtx.lineTo(x, y);
-    });
-    radarCtx.closePath();
-    radarCtx.fillStyle = accent;
-    radarCtx.globalAlpha = 0.25;
-    radarCtx.fill();
-    radarCtx.globalAlpha = 1;
-    radarCtx.strokeStyle = accent;
-    radarCtx.lineWidth = 2;
-    radarCtx.stroke();
-
-    SKILLS.forEach((s, i) => {
-      const a = (Math.PI * 2 * i) / n - Math.PI / 2;
-      const x = cx + Math.cos(a) * (radius + 24);
-      const y = cy + Math.sin(a) * (radius + 24);
-      radarCtx.fillStyle = '#94a3b8';
-      radarCtx.font = '12px system-ui';
-      radarCtx.textAlign = 'center';
-      radarCtx.fillText(s.name, x, y);
-    });
-
-    radarList.innerHTML = SKILLS.map(s => `<li data-skill="${s.name}"><span>${s.name}</span><strong>${s.level}%</strong></li>`).join('');
-    $$('li', radarList).forEach(li => li.addEventListener('click', () => {
-      activeSkill = li.dataset.skill;
-      activeSkillName.textContent = activeSkill;
-      skillBanner.classList.remove('hidden');
-      renderProjects();
-      $('#work').scrollIntoView({ behavior: 'smooth' });
-    }));
-  }
-  drawRadar();
-
-  $('#skill-view-bars').addEventListener('click', () => {
-    $('#skills-bars').classList.remove('hidden');
-    $('#skills-radar-wrap').classList.add('hidden');
-    $('#skill-view-bars').classList.add('active');
-    $('#skill-view-radar').classList.remove('active');
-  });
-  $('#skill-view-radar').addEventListener('click', () => {
-    $('#skills-bars').classList.add('hidden');
-    $('#skills-radar-wrap').classList.remove('hidden');
-    $('#skill-view-radar').classList.add('active');
-    $('#skill-view-bars').classList.remove('active');
-    drawRadar();
-  });
-
-  /* ---------- PLAYGROUND TABS + RESIZEOBSERVER ---------- */
-  function switchLabTab(name) {
-    $$('.lab-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
-    $$('.lab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
-  }
-  $$('.lab-tab').forEach(t => t.addEventListener('click', () => {
-    switchLabTab(t.dataset.tab);
-    bumpInteraction();
-  }));
-
-  // Ensure canvases size when visible
-  const resizeCanvas = c => {
-    if (!c) return;
-    const rect = c.getBoundingClientRect();
-    if (rect.width > 10 && rect.height > 10) {
-      c.width = rect.width;
-      c.height = rect.height;
-    }
-  };
-  const ro = new ResizeObserver(entries => {
-    entries.forEach(en => resizeCanvas(en.target));
-  });
-  $$('.lab-canvas, #radar-canvas').forEach(c => ro.observe(c));
-  window.addEventListener('resize', () => $$('.lab-canvas').forEach(resizeCanvas));
-
-  /* Canvas Studio */
-  const paintCanvas = $('#paint-canvas');
-  const paintCtx = paintCanvas.getContext('2d');
-  let painting = false, lastPt = null;
-  paintCanvas.addEventListener('pointerdown', e => {
-    painting = true;
-    const r = paintCanvas.getBoundingClientRect();
-    lastPt = [e.clientX - r.left, e.clientY - r.top];
-  });
-  window.addEventListener('pointerup', () => { painting = false; lastPt = null; });
-  paintCanvas.addEventListener('pointermove', e => {
-    if (!painting) return;
-    const r = paintCanvas.getBoundingClientRect();
-    const x = e.clientX - r.left, y = e.clientY - r.top;
-    const size = +$('#brush-size').value;
-    const hue = +$('#brush-hue').value;
-    const sym = $('#symmetry-mode').checked;
-    const stroke = (x1, y1, x2, y2) => {
-      paintCtx.strokeStyle = `hsl(${hue} 92% 62%)`;
-      paintCtx.lineWidth = size;
-      paintCtx.lineCap = 'round';
-      paintCtx.shadowBlur = 14;
-      paintCtx.shadowColor = paintCtx.strokeStyle;
-      paintCtx.beginPath();
-      paintCtx.moveTo(x1, y1);
-      paintCtx.lineTo(x2, y2);
-      paintCtx.stroke();
-    };
-    stroke(lastPt[0], lastPt[1], x, y);
-    if (sym) stroke(paintCanvas.width - lastPt[0], lastPt[1], paintCanvas.width - x, y);
-    lastPt = [x, y];
-  });
-  $('#canvas-clear').addEventListener('click', () => paintCtx.clearRect(0, 0, paintCanvas.width, paintCanvas.height));
-  $('#canvas-export').addEventListener('click', () => {
-    const a = document.createElement('a');
-    a.download = 'glow-canvas.png';
-    a.href = paintCanvas.toDataURL('image/png');
-    a.click();
-  });
-
-  /* Web Audio Synth */
-  function playTone(freq, dur = 0.25) {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.type = 'triangle';
-    o.frequency.value = freq;
-    g.gain.setValueAtTime(0.1, audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-    o.connect(g).connect(audioCtx.destination);
-    o.start();
-    o.stop(audioCtx.currentTime + dur);
-  }
-  $('#audio-init').addEventListener('click', () => {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    audioCtx.resume();
-    $('#audio-status').textContent = 'Audio Engine Active';
-    bumpInteraction();
-  });
-  let loopId = null;
-  $('#audio-loop').addEventListener('click', () => {
-    if (loopId) { clearInterval(loopId); loopId = null; showToast('Arpeggio stopped'); return; }
-    const notes = [261.63, 329.63, 392, 523.25];
-    let i = 0;
-    loopId = setInterval(() => playTone(notes[i++ % notes.length], 0.2), 250);
-    showToast('Arpeggio running');
-  });
-  $$('#pad-grid .pad').forEach(pad => {
-    pad.addEventListener('click', () => {
-      playTone(+pad.dataset.note);
-      pad.classList.add('active');
-      setTimeout(() => pad.classList.remove('active'), 150);
-      bumpInteraction();
-    });
-  });
-
-  const vizCanvas = $('#viz-canvas');
-  const vizCtx = vizCanvas.getContext('2d');
-  (function drawViz() {
-    if (vizCanvas.width && vizCanvas.height) {
-      vizCtx.clearRect(0, 0, vizCanvas.width, vizCanvas.height);
-      const bars = 40, t = Date.now() * 0.004;
-      for (let i = 0; i < bars; i++) {
-        const h = audioCtx ? 16 + Math.abs(Math.sin(t + i * 0.4)) * (vizCanvas.height - 24) : 8 + Math.abs(Math.sin(t + i)) * 14;
-        vizCtx.fillStyle = getAccent();
-        const w = vizCanvas.width / bars - 3;
-        vizCtx.fillRect(i * (w + 3), vizCanvas.height - h, w, h);
-      }
-    }
-    requestAnimationFrame(drawViz);
-  })();
-
-  /* Physics Pit */
-  const physicsCanvas = $('#physics-canvas');
-  const physicsCtx = physicsCanvas.getContext('2d');
-  let balls = [];
-  $('#physics-spawn').addEventListener('click', () => {
-    for (let i = 0; i < 10; i++) {
-      balls.push({
-        x: Math.random() * physicsCanvas.width,
-        y: 24,
-        vx: (Math.random() - 0.5) * 6,
-        vy: Math.random() * 2,
-        r: 8 + Math.random() * 10,
-        hue: Math.random() * 360
-      });
-    }
-    bumpInteraction();
-  });
-  $('#physics-clear').addEventListener('click', () => { balls = []; });
-  (function physicsLoop() {
-    if (physicsCanvas.width && physicsCanvas.height) {
-      physicsCtx.clearRect(0, 0, physicsCanvas.width, physicsCanvas.height);
-      const g = +$('#gravity-slider').value * 0.03;
-      const repel = $('#physics-repel').checked;
-      const rect = physicsCanvas.getBoundingClientRect();
-      const px = mx - rect.left, py = my - rect.top;
-      balls.forEach(b => {
-        b.vy += g;
-        if (repel) {
-          const dx = b.x - px, dy = b.y - py, d = Math.hypot(dx, dy);
-          if (d < 110 && d > 1) { b.vx += (dx / d) * 0.5; b.vy += (dy / d) * 0.5; }
-        }
-        b.x += b.vx; b.y += b.vy;
-        if (b.x - b.r < 0 || b.x + b.r > physicsCanvas.width) b.vx *= -0.9;
-        if (b.y + b.r > physicsCanvas.height) { b.y = physicsCanvas.height - b.r; b.vy *= -0.78; }
-        physicsCtx.beginPath();
-        physicsCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        physicsCtx.fillStyle = `hsl(${b.hue} 88% 60%)`;
-        physicsCtx.fill();
-      });
-    }
-    requestAnimationFrame(physicsLoop);
-  })();
-
-  /* Target Rush */
-  const gameArea = $('#game-area');
-  let gameTimer = null;
-  $('#game-best').textContent = store.get('pf_best', 0);
-  $('#game-start').addEventListener('click', () => {
-    let score = 0, left = 20;
-    $('#game-score').textContent = 0;
-    $('#game-time').textContent = left;
-    clearInterval(gameTimer);
-    const spawn = () => {
-      gameArea.innerHTML = '';
-      const dot = document.createElement('button');
-      dot.className = 'target-dot';
-      dot.style.left = `${15 + Math.random() * Math.max(10, gameArea.clientWidth - 70)}px`;
-      dot.style.top = `${15 + Math.random() * Math.max(10, gameArea.clientHeight - 70)}px`;
-      dot.addEventListener('click', () => {
-        score++;
-        $('#game-score').textContent = score;
-        spawn();
-      });
-      gameArea.appendChild(dot);
-    };
-    spawn();
-    gameTimer = setInterval(() => {
-      left--;
-      $('#game-time').textContent = left;
-      if (left <= 0) {
-        clearInterval(gameTimer);
-        gameArea.innerHTML = `<span class="muted">Time! Final score: ${score}</span>`;
-        const best = Math.max(store.get('pf_best', 0), score);
-        store.set('pf_best', best);
-        $('#game-best').textContent = best;
-      }
-    }, 1000);
-    bumpInteraction();
-  });
-
-  /* Theme Studio */
-  $('#var-hue').addEventListener('input', e => root.style.setProperty('--accent-h', e.target.value));
-  $('#var-sat').addEventListener('input', e => root.style.setProperty('--accent-s', `${e.target.value}%`));
-  $('#var-radius').addEventListener('input', e => root.style.setProperty('--radius', `${e.target.value}px`));
-  $('#var-glow').addEventListener('input', e => root.style.setProperty('--glow', `${e.target.value}px`));
-  $('#theme-reset').addEventListener('click', () => {
-    ['--accent-h','--accent-s','--radius','--glow'].forEach(v => root.style.removeProperty(v));
-    showToast('Theme reset');
-  });
-
-  /* ---------- CONTACT FORM + LOCAL WALL ---------- */
-  const wallList = $('#wall-list');
-  function renderWall() {
-    const msgs = store.get('pf_wall', []);
-    wallList.innerHTML = msgs.length
-      ? msgs.map(m => `<li><strong>${m.name}</strong>: ${m.msg}</li>`).join('')
-      : '<li class="muted">No messages yet.</li>';
-  }
-  renderWall();
-  $('#signal-form').addEventListener('submit', e => {
-    e.preventDefault();
-    const name = $('#sig-name').value.trim();
-    const email = $('#sig-email').value.trim();
-    const msg = $('#sig-msg').value.trim();
-    const status = $('#sig-status');
-    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !msg) {
-      status.textContent = 'Please enter a valid name, email, and message.';
-      return;
-    }
-    const msgs = store.get('pf_wall', []);
-    msgs.unshift({ name, email, msg });
-    store.set('pf_wall', msgs.slice(0, 10));
-    renderWall();
-    status.textContent = `Thanks ${name}! Saved locally.`;
-    e.target.reset();
-    beep(680);
-    bumpInteraction();
-  });
-
-  /* ---------- COMMAND PALETTE ---------- */
-  const cmdModal = $('#cmd-modal');
-  const cmdInput = $('#cmd-input');
-  const cmdResults = $('#cmd-results');
-  const commands = [
-    { name: 'work', desc: 'Scroll to Selected Work', run: () => $('#work').scrollIntoView({ behavior: 'smooth' }) },
-    { name: 'about', desc: 'Scroll to About & Experience', run: () => $('#about').scrollIntoView({ behavior: 'smooth' }) },
-    { name: 'skills', desc: 'Scroll to Toolkit', run: () => $('#skills').scrollIntoView({ behavior: 'smooth' }) },
-    { name: 'playground', desc: 'Scroll to Interactive Playground', run: () => $('#playground').scrollIntoView({ behavior: 'smooth' }) },
-    { name: 'contact', desc: 'Scroll to Contact', run: () => $('#contact').scrollIntoView({ behavior: 'smooth' }) },
-    { name: 'theme light', desc: 'Switch to light theme', run: () => { currentTheme = 'light'; root.setAttribute('data-theme', 'light'); store.set('pf_theme', 'light'); themeBtn.textContent = '🌙'; } },
-    { name: 'theme dark', desc: 'Switch to dark theme', run: () => { currentTheme = 'dark'; root.setAttribute('data-theme', 'dark'); store.set('pf_theme', 'dark'); themeBtn.textContent = '☀️'; } }
+  /* 1. WEIGHTED WHEEL SPINNER */
+  const students = [
+    { name: 'Alya', score: 5 },
+    { name: 'Budi', score: 2 },
+    { name: 'Citra', score: 0 },
+    { name: 'Dimas', score: 4 },
+    { name: 'Eka', score: 1 }
   ];
-  function renderCmd(q = '') {
-    const list = commands.filter(c => c.name.includes(q.toLowerCase()) || c.desc.toLowerCase().includes(q.toLowerCase()));
-    cmdResults.innerHTML = list.map(c => `<li data-cmd="${c.name}"><strong>${c.name}</strong> — ${c.desc}</li>`).join('');
-    $$('li', cmdResults).forEach(li => li.addEventListener('click', () => {
-      commands.find(c => c.name === li.dataset.cmd)?.run();
-      cmdModal.classList.add('hidden');
+  const wheelCanvas = $('#wheel-canvas');
+  const wctx = wheelCanvas.getContext('2d');
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const W = 240;
+  wheelCanvas.width = W * dpr;
+  wheelCanvas.height = W * dpr;
+  wctx.scale(dpr, dpr);
+
+  const wColors = ['#38bdf8', '#2dd4bf', '#f59e0b', '#a78bfa', '#fb7185'];
+  let wAngle = 0, wSpinning = false;
+
+  function renderStudents() {
+    $('#student-rows').innerHTML = students.map(s =>
+      `<div class="srow"><span>${s.name}</span><b>score ${s.score}</b></div>`
+    ).join('');
+  }
+  function drawWheel(rot = wAngle) {
+    const weights = students.map(s => 1 / (s.score + 1));
+    const total = weights.reduce((a, b) => a + b, 0);
+    const cx = W / 2, cy = W / 2, r = W / 2 - 8;
+    wctx.clearRect(0, 0, W, W);
+    let a0 = rot;
+    students.forEach((s, i) => {
+      const slice = (weights[i] / total) * Math.PI * 2;
+      wctx.beginPath();
+      wctx.moveTo(cx, cy);
+      wctx.arc(cx, cy, r, a0, a0 + slice);
+      wctx.closePath();
+      wctx.fillStyle = wColors[i % wColors.length];
+      wctx.fill();
+      wctx.strokeStyle = '#0f1826';
+      wctx.lineWidth = 2;
+      wctx.stroke();
+
+      const mid = a0 + slice / 2;
+      wctx.save();
+      wctx.translate(cx + Math.cos(mid) * r * 0.62, cy + Math.sin(mid) * r * 0.62);
+      wctx.fillStyle = '#04121f';
+      wctx.font = '700 11px Inter, sans-serif';
+      wctx.textAlign = 'center';
+      wctx.fillText(s.name, 0, 4);
+      wctx.restore();
+      a0 += slice;
+    });
+    // Pointer
+    wctx.beginPath();
+    wctx.moveTo(cx, 2);
+    wctx.lineTo(cx - 8, 18);
+    wctx.lineTo(cx + 8, 18);
+    wctx.closePath();
+    wctx.fillStyle = '#ffffff';
+    wctx.fill();
+  }
+  renderStudents();
+  drawWheel();
+
+  wheelCanvas.addEventListener('click', () => {
+    if (wSpinning) return;
+    wSpinning = true;
+    $('#wheel-out').textContent = 'Spinning...';
+    const start = wAngle;
+    const delta = Math.PI * 6 + Math.random() * Math.PI * 2;
+    const t0 = performance.now();
+    function step(now) {
+      const p = Math.min((now - t0) / 900, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      wAngle = start + delta * ease;
+      drawWheel(wAngle);
+      if (p < 1) requestAnimationFrame(step);
+      else {
+        wSpinning = false;
+        const weights = students.map(s => 1 / (s.score + 1));
+        const total = weights.reduce((a, b) => a + b, 0);
+        const norm = ((-Math.PI / 2 - (wAngle % (Math.PI * 2))) + Math.PI * 4) % (Math.PI * 2);
+        let acc = 0, winner = students[0];
+        for (let i = 0; i < students.length; i++) {
+          const slice = (weights[i] / total) * Math.PI * 2;
+          if (norm >= acc && norm < acc + slice) { winner = students[i]; break; }
+          acc += slice;
+        }
+        winner.score++;
+        renderStudents();
+        $('#wheel-out').textContent = `Picked ${winner.name} (+1)`;
+      }
+    }
+    requestAnimationFrame(step);
+  });
+
+  /* 2. CHESS SEEK-BY-REPLAY */
+  const startBoard = [
+    'r','n','b','q','k','b','n','r',
+    'p','p','p','p','p','p','p','p',
+    '','','','','','','','',
+    '','','','','','','','',
+    '','','','','','','','',
+    '','','','','','','','',
+    'P','P','P','P','P','P','P','P',
+    'R','N','B','Q','K','B','N','R'
+  ];
+  const glyphs = { r:'♜', n:'♞', b:'♝', q:'♛', k:'♚', p:'♟', R:'♖', N:'♘', B:'♗', Q:'♕', K:'♔', P:'♙' };
+  const chessMoves = [
+    { n:'e4', from:52, to:36 },
+    { n:'e5', from:12, to:28 },
+    { n:'Nf3', from:62, to:45 },
+    { n:'Nc6', from:1, to:18 },
+    { n:'Bc4', from:61, to:34 },
+    { n:'Bc5', from:5, to:26 },
+    { n:'c3', from:50, to:42 },
+    { n:'Nf6', from:6, to:21 }
+  ];
+  let cIdx = 4; // start mid-opening so it looks alive on load
+  function renderChess() {
+    const b = [...startBoard];
+    for (let i = 0; i < cIdx; i++) {
+      const m = chessMoves[i];
+      b[m.to] = b[m.from];
+      b[m.from] = '';
+    }
+    $('#chess-board').innerHTML = b.map((p, i) => {
+      const r = Math.floor(i / 8), c = i % 8;
+      const light = (r + c) % 2 === 0;
+      const from = cIdx > 0 && chessMoves[cIdx - 1].from === i;
+      const to = cIdx > 0 && chessMoves[cIdx - 1].to === i;
+      return `<div class="sq ${light ? 'light' : 'dark'} ${from ? 'from' : ''} ${to ? 'to' : ''}">${p ? glyphs[p] : ''}</div>`;
+    }).join('');
+    $('#chess-moves').innerHTML = chessMoves.map((m, i) =>
+      `<button type="button" class="mchip ${i < cIdx ? 'active' : ''}" data-i="${i + 1}">${m.n}</button>`
+    ).join('');
+    $$('#chess-moves .mchip').forEach(btn => btn.addEventListener('click', () => {
+      cIdx = +btn.dataset.i;
+      renderChess();
+    }));
+    $('#chess-caption').textContent = `Seek index ${cIdx}/${chessMoves.length}: resets board array and replays moves to index.`;
+  }
+  renderChess();
+
+  /* 3. LICHESS ELO DRAW RATE BARS */
+  const eloData = [
+    { l: '~1400', r: 16.4, d: 'Lower bracket' },
+    { l: '~2000', r: 24.8, d: 'Intermediate' },
+    { l: '~2400', r: 39.9, d: 'Advanced' },
+    { l: '2600+', r: 46.0, d: 'Top bracket' }
+  ];
+  function renderElo() {
+    const wrap = $('#elo-bars');
+    wrap.innerHTML = eloData.map((e, i) => `
+      <div class="brow ${i === 0 ? 'active' : ''}" data-i="${i}">
+        <span class="mono">${e.l}</span>
+        <div class="btrack"><div class="bfill" style="width:${e.r * 1.8}%"></div></div>
+        <strong>${e.r}%</strong>
+      </div>
+    `).join('');
+    $$('.brow', wrap).forEach(row => row.addEventListener('click', () => {
+      $$('.brow', wrap).forEach(r => r.classList.remove('active'));
+      row.classList.add('active');
+      const e = eloData[+row.dataset.i];
+      $('#elo-note').textContent = `${e.d} (${e.l} Elo): ${e.r}% draw rate across 36,518 cleaned Lichess games.`;
     }));
   }
-  $('#cmd-open').addEventListener('click', () => {
-    cmdModal.classList.remove('hidden');
-    cmdInput.value = '';
-    renderCmd();
-    cmdInput.focus();
-  });
-  $('#cmd-close').addEventListener('click', () => cmdModal.classList.add('hidden'));
-  cmdInput.addEventListener('input', e => renderCmd(e.target.value));
-  cmdInput.addEventListener('keydown', e => {
-    if (e.key === 'Enter') {
-      const match = commands.find(c => c.name === cmdInput.value.trim().toLowerCase());
-      if (match) { match.run(); cmdModal.classList.add('hidden'); }
-    }
-  });
-  window.addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      cmdModal.classList.contains('hidden') ? $('#cmd-open').click() : cmdModal.classList.add('hidden');
-    }
-    if (e.key === 'Escape') {
-      cmdModal.classList.add('hidden');
-      caseModal.classList.add('hidden');
-    }
+  renderElo();
+
+  /* 4. ONE TO SIX HIGHER/LOWER */
+  let hlCur = 7, pHp = 3, eHp = 3, hlOver = false;
+  const curEl = $('#hl-cur'), nextEl = $('#hl-next'), statEl = $('#hl-stat');
+  function resetHL() {
+    hlCur = 2 + Math.floor(Math.random() * 8);
+    pHp = 3; eHp = 3; hlOver = false;
+    curEl.textContent = hlCur;
+    nextEl.textContent = '?';
+    nextEl.classList.add('hidden');
+    statEl.textContent = `You ${pHp} HP · Enemy ${eHp} HP`;
+  }
+  function guessHL(high) {
+    if (hlOver) return resetHL();
+    const next = 2 + Math.floor(Math.random() * 8);
+    nextEl.textContent = next;
+    nextEl.classList.remove('hidden');
+    if (next === hlCur) { statEl.textContent = `Tie (${next}) — try again`; return; }
+    const ok = high ? next > hlCur : next < hlCur;
+    if (ok) eHp--; else pHp--;
+    hlCur = next;
+    setTimeout(() => {
+      curEl.textContent = hlCur;
+      nextEl.textContent = '?';
+      nextEl.classList.add('hidden');
+      if (pHp <= 0) { hlOver = true; statEl.textContent = 'Defeated — click Higher/Lower to reset'; }
+      else if (eHp <= 0) { hlOver = true; statEl.textContent = 'Victory! Click Higher/Lower to reset'; }
+      else statEl.textContent = `${ok ? 'Hit!' : 'Miss!'} · You ${pHp} HP · Enemy ${eHp} HP`;
+    }, 450);
+  }
+  $('#hl-high').addEventListener('click', () => guessHL(true));
+  $('#hl-low').addEventListener('click', () => guessHL(false));
+  resetHL();
+
+  /* 5. TIKTOK KARAOKE SUBTITLE DEMO */
+  const words = $$('.subtitle-demo .w');
+  let wIdx = 0;
+  setInterval(() => {
+    words.forEach(w => w.classList.remove('active'));
+    words[wIdx % words.length].classList.add('active');
+    wIdx++;
+  }, 650);
+
+  /* 6. GODOT / PYTHON ARCADE MINI PREVIEW (BFS Chase + Match-3/Block) */
+  const arc = $('#arcade-canvas');
+  const actx = arc.getContext('2d');
+  let arcMode = 0; // 0 = BFS Ghost Chase, 1 = Block/Match Cascade
+  const modes = ['BFS Ghost Chase (Pac-Man AI)', 'Match-3 / Block Cascade'];
+  $('#arcade-switch').addEventListener('click', () => {
+    arcMode = (arcMode + 1) % 2;
+    $('#arcade-mode').textContent = modes[arcMode];
   });
 
-  /* ---------- ACTIVE NAV ON SCROLL ---------- */
-  const sections = ['hero', 'work', 'about', 'skills', 'playground', 'contact'];
-  const navObserver = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (en.isIntersecting) {
-        $$('.nav-link').forEach(a => {
-          a.classList.toggle('active', a.getAttribute('href') === `#${en.target.id}`);
-        });
-      }
-    });
-  }, { rootMargin: '-35% 0px -55% 0px' });
-  sections.forEach(id => { const el = document.getElementById(id); if (el) navObserver.observe(el); });
+  function resizeArc() {
+    const rect = arc.getBoundingClientRect();
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    arc.width = Math.max(300, rect.width) * dpr;
+    arc.height = 200 * dpr;
+    actx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeArc();
+  addEventListener('resize', resizeArc);
 
-  $('#back-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  const gridN = 14, cell = 14;
+  let pac = { x: 1, y: 1, tx: 1, ty: 1 };
+  let ghost = { x: 11, y: 11 };
+  let blocks = Array.from({ length: 12 }, () => ({
+    x: Math.floor(Math.random() * 12),
+    y: Math.floor(Math.random() * 5),
+    c: ['#38bdf8', '#2dd4bf', '#f59e0b', '#a78bfa'][Math.floor(Math.random() * 4)]
+  }));
+
+  arc.addEventListener('click', () => {
+    pac.tx = 1 + Math.floor(Math.random() * (gridN - 2));
+    pac.ty = 1 + Math.floor(Math.random() * (gridN - 2));
+  });
+
+  let arcLast = performance.now();
+  function arcLoop(now) {
+    const dt = Math.min((now - arcLast) / 16.67, 3);
+    arcLast = now;
+    const w = arc.width / (devicePixelRatio || 1);
+    const h = arc.height / (devicePixelRatio || 1);
+    actx.clearRect(0, 0, w, h);
+
+    // Grid
+    actx.strokeStyle = 'rgba(143,163,186,0.12)';
+    actx.lineWidth = 1;
+    for (let x = 0; x < w; x += cell) {
+      actx.beginPath(); actx.moveTo(x, 0); actx.lineTo(x, h); actx.stroke();
+    }
+    for (let y = 0; y < h; y += cell) {
+      actx.beginPath(); actx.moveTo(0, y); actx.lineTo(w, y); actx.stroke();
+    }
+
+    if (arcMode === 0) {
+      // Move Pac-Man toward click target
+      pac.x += Math.sign(pac.tx - pac.x) * Math.min(Math.abs(pac.tx - pac.x), 0.08 * dt);
+      pac.y += Math.sign(pac.ty - pac.y) * Math.min(Math.abs(pac.ty - pac.y), 0.08 * dt);
+      // Simple BFS-like step ghost toward pac
+      const gx = Math.sign(pac.x - ghost.x), gy = Math.sign(pac.y - ghost.y);
+      ghost.x += gx * 0.045 * dt;
+      ghost.y += gy * 0.045 * dt;
+
+      const ox = 16, oy = 16;
+      // Pac-Man
+      actx.fillStyle = '#facc15';
+      actx.beginPath();
+      actx.arc(ox + pac.x * cell, oy + pac.y * cell, 6, 0.2 * Math.PI, 1.8 * Math.PI);
+      actx.lineTo(ox + pac.x * cell, oy + pac.y * cell);
+      actx.fill();
+      // Ghost
+      actx.fillStyle = '#fb7185';
+      actx.beginPath();
+      actx.arc(ox + ghost.x * cell, oy + ghost.y * cell, 6, Math.PI, 0);
+      actx.lineTo(ox + ghost.x * cell + 6, oy + ghost.y * cell + 5);
+      actx.lineTo(ox + ghost.x * cell - 6, oy + ghost.y * cell + 5);
+      actx.closePath();
+      actx.fill();
+    } else {
+      // Block cascade toy
+      blocks.forEach((b, i) => {
+        b.y += 0.02 * dt;
+        if (b.y > 10) b.y = 0.5;
+        actx.fillStyle = b.c;
+        actx.fillRect(18 + b.x * 20, 14 + b.y * 16, 16, 16);
+      });
+    }
+    requestAnimationFrame(arcLoop);
+  }
+  requestAnimationFrame(arcLoop);
 });
