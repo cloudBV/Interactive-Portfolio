@@ -15,11 +15,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 h1{font-size:clamp(2.6rem,6.5vw,4.8rem);line-height:1;margin:0 0 20px;letter-spacing:-.02em}
 h2{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:72px 0 16px}
 .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding-block:48px}
-.fan{position:relative;aspect-ratio:1}
-.fan img{position:absolute;border-radius:14px;box-shadow:0 18px 40px #0004;width:52%}
-.fan img:nth-child(1){left:0;top:16%;rotate:-9deg}
-.fan img:nth-child(3){right:0;top:22%;rotate:8deg}
-.fan img:nth-child(2){left:27%;top:2%;width:46%;z-index:1}
 .btn{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:9px 22px;background:none;text-decoration:none;font-weight:800}
 .solid{background:var(--hi);border-color:var(--hi);color:#17163b}
 .btn:disabled{opacity:.35;cursor:default}
@@ -70,3 +65,18 @@ h1,h2{font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;lett
 .f-bk .frame{padding:4px;border-radius:14px}
 .f-bk .tag{border:1px solid #d98a1f;border-radius:99px}
 .f-bk .thumb,.f-bk .thumb img,.f-bk video{border-radius:10px}
+
+/* top showcase */
+.showcase{position:relative}
+.fan{position:relative;aspect-ratio:1;touch-action:pan-y}
+.fan button{position:absolute;left:24%;top:16%;width:52%;padding:0;border:0;background:none;border-radius:14px;transition:left .45s,top .45s,width .45s,rotate .45s,translate .25s,scale .25s,opacity .3s}
+.fan img{width:100%;border-radius:14px;box-shadow:0 18px 40px #0004}
+.fan .prev{left:0;rotate:-9deg;z-index:1}
+.fan .next{left:48%;top:22%;rotate:8deg;z-index:1}
+.fan .mid{left:25%;top:5%;width:50%;z-index:2}
+.fan img{max-height:none;aspect-ratio:4/5;object-fit:cover}
+.fan img[src*="posters"]{object-fit:contain;background:#050302}
+.fan .away{opacity:0;visibility:hidden}
+.fan button:hover,.fan button:focus-visible{translate:0 -14px;scale:1.05;z-index:3}
+.arrow{position:absolute;top:44%;z-index:4;width:46px;height:46px;border-radius:50%;border:0;background:#ffc531;color:#17163b;font-size:2rem;line-height:1;padding:0 0 6px;box-shadow:0 6px 18px #0005}
+.arrow.left{left:-14px}.arrow.right{right:-14px}
