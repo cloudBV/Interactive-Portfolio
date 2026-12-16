@@ -5,10 +5,10 @@ const WHATSAPP = "6281290537162"; // country code first, no + or spaces
 
 // 2. YOUR WORK: add a new line to show a new project
 const carousels = [
-  {id:"childcare", slides:10, title:"Childcare in New Zealand", en:"A cost and eligibility guide with tables and sources", idn:"Panduan biaya dan syarat, lengkap dengan tabel dan sumber"},
-  {id:"five-years", slides:9, title:"Money in NZ: 5 years later", en:"A salary and lifestyle comparison told through two characters", idn:"Perbandingan gaji dan gaya hidup lewat dua karakter"},
-  {id:"six-months", slides:8, title:"Money in NZ: 6 months of saving", en:"Side-by-side storytelling about going home for Christmas", idn:"Cerita berdampingan soal pulang kampung saat Natal"},
-  {id:"interview", slides:7, title:"The interview without an offer", en:"A personal job-search story with a case-file look", idn:"Cerita mencari kerja dengan gaya berkas lamaran"}
+  {id:"childcare", tag:"Childcare in NZ", slides:10, title:"Childcare in New Zealand", en:"A cost and eligibility guide with tables and sources", idn:"Panduan biaya dan syarat, lengkap dengan tabel dan sumber"},
+  {id:"five-years", tag:"Money in NZ", slides:9, title:"Money in NZ: 5 years later", en:"A salary and lifestyle comparison told through two characters", idn:"Perbandingan gaji dan gaya hidup lewat dua karakter"},
+  {id:"six-months", tag:"Money in NZ", slides:8, title:"Money in NZ: 6 months of saving", en:"Side-by-side storytelling about going home for Christmas", idn:"Cerita berdampingan soal pulang kampung saat Natal"},
+  {id:"interview", tag:"Case file", slides:7, title:"The interview without an offer", en:"A personal job-search story with a case-file look", idn:"Cerita mencari kerja dengan gaya berkas lamaran"}
 ];
 const videos = [
   {id:"laundry", title:"Opening a laundry from zero", en:"Step-by-step explainer", idn:"Penjelasan langkah demi langkah"},
@@ -30,11 +30,11 @@ $$("[data-id]").forEach(e => e.dataset.en = e.textContent);
 function card(p, isVideo) {
   const b = document.createElement("button");
   b.type = "button";
-  b.className = "work";
+  b.className = `work f-${isVideo ? "bk" : p.id}`;
   const src = isVideo ? `assets/posters/${p.id}.jpg` : `assets/slides/${p.id}/1.jpg`;
   const note = lang === "en" ? p.en : p.idn;
   const meta = isVideo ? note : `${note} (${p.slides} slides)`;
-  b.innerHTML = `<i class="thumb"><img src="${src}" alt="" loading="lazy"></i><b>${p.title}</b><span>${meta}</span>`;
+  b.innerHTML = `<i class="frame"><i class="tag">${isVideo ? "BK Teknik" : p.tag}</i><i class="thumb"><img src="${src}" alt="" loading="lazy"></i></i><b>${p.title}</b><span>${meta}</span>`;
   if (isVideo) addPreview(b, p);
   b.onclick = () => open(p, isVideo);
   return b;
